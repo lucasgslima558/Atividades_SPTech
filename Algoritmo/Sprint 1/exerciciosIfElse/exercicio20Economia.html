@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economia</title>
+</head>
+<body>
+    
+    <h1> Análise de economia </h1>
+
+    Insira a sua meta de economia: <input type="text" id="ipt_meta">
+    <br>
+
+    Insira o quanto você tem guardado: <input type="" id="ipt_saldo">
+    <br>
+
+    <button onclick="analisarEconomia()">Analisar economia</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function analisarEconomia() {
+            vr_meta = Number(ipt_meta.value)
+            vr_saldo = Number(ipt_saldo.value)
+
+            if (vr_saldo == vr_meta) {
+                div_msg.innerHTML = `Parabéns, meta alcançada!`
+            }
+            if (vr_saldo > vr_meta) {
+                div_msg.innerHTML = `Parabéns, meta alcançada!
+                                    Meta ultrapassada em ${vr_saldo - vr_meta}`
+            }
+            if (vr_saldo < vr_meta) {
+                div_msg.innerHTML = `Força! Ainda em busca da meta!
+                                    Falta ${vr_meta - vr_saldo}`
+            }
+        }
+
+    </script>
+
+</html>

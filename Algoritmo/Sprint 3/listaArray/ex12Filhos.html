@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+</head>
+<body>
+    
+    <h1>Cadastro de Filhos</h1>
+
+    Insira o nome de um de seus filhos: <input type="text" id="ipt_nomeFilho"> <br>
+    <button onclick="cadastrarFilho()">Cadastrar</button> <br> <br>
+
+    <button onclick="atualizarFamilia()">Atualizar Família</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let ar_listaFilhos = []
+
+    function cadastrarFilho() {
+        let vr_nomeFilho = ipt_nomeFilho.value
+
+        if (ar_listaFilhos.includes(vr_nomeFilho) == false) {
+            ar_listaFilhos.push(vr_nomeFilho)
+        } else {
+            alert('Não pode mais de um filho com o mesmo nome!')
+        }
+    }
+
+    function atualizarFamilia() {
+        let vr_custosParticular = ar_listaFilhos.length * 3000
+        let vr_custosPublica = ar_listaFilhos.length * 1500
+
+        div_msg.innerHTML = `<br>Você tem ${ar_listaFilhos.length} filhos.<br>Seu custo mensal será aproximadamente ${vr_custosParticular.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})} se colocá-los em escola particular ou ${vr_custosPublica.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})} se eles estudarem em escola pública.`
+    }
+
+</script>
+
+</html>

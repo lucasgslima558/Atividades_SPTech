@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    
+    <h1>Sistema de Login</h1>
+
+    Insira o seu login (usuário): <input type="text" id="ipt_login">
+    <br><br>
+
+    Insira a sua senha: <input type="password" id="ipt_senha">
+    <br><br>
+
+    <button onclick="logar()">Entrar</button>
+
+</body>
+
+<script>
+    
+    function logar() {
+        var vr_login = ipt_login.value
+        var vr_senha = ipt_senha.value
+
+        if (vr_login == 'SPTech' && vr_senha == 'digital') {
+            alert('Usuário autenticado com sucesso')
+        } else {
+            alert('Falha na autenticação')
+        }
+    }
+
+</script>
+
+</html>

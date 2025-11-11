@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covid-19</title>
+</head>
+<body>
+    
+    <h1>Auxílio Covid-19</h1>
+
+    Insira a renda do usuário: <input type="text" id="ipt_renda">
+    <br><br>
+
+    Insira a renda total familiar do usuário: <input type="text" id="ipt_rendaTotal">
+    <br><br>
+
+    <button onclick="verificarAjuda()">Verificar ajuda</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    
+    function verificarAjuda() {
+        var vr_renda = Number(ipt_renda.value)
+        var vr_rendaTotal = Number(ipt_rendaTotal.value)
+
+        if (vr_renda <= 1050 && vr_rendaTotal <= 2100) {
+            alert('Você terá o direito!')
+        } else {
+            alert('Você NÃO terá o direito!')
+        }
+    }
+
+</script>
+
+</html>

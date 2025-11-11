@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refrigerante</title>
+</head>
+<body>
+    
+    <h1>Controle de Refrigerante</h1>
+
+    Insira a quantidade de latinhas consumidas diariamente: <input type="text" id="ipt_latinhas">
+    <br><br>
+
+    <button onclick="refrigerante()">Quantos refris?</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function refrigerante(){
+        vx_latinhas = Number(ipt_latinhas.value) * 365
+
+        div_msg.innerHTML = 'Você está bem.'
+
+        if (vx_latinhas >= 500) {
+            div_msg.innerHTML = 'Cuidado com a diabetes!'
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas</title>
+</head>
+
+    <style>
+
+    </style>
+
+<body>
+    
+    <h1>Despesas de Energia e Internet</h1>
+
+    Insira a quantidade de energia gasta em KWh: <input type="text" id="ipt_consumo">
+    <br>
+
+    Insira a atual bandeira tarifária de energia (digite apenas "Vermelha" ou "Verde"): <input type="text" id="ipt_bandeira">
+    <br>
+
+    Insira a quantidade de MB (MegaByte) do seu plano de internet: <input type="text" id="ipt_plano">
+    <br>
+
+    <button onclick="calcularDespesa()">Calcular despesa</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function calcularDespesa() {
+            vr_kwh = 0
+            vr_consumo = Number(ipt_consumo.value)
+            vr_gastoConsumo = 0
+            vr_bandeira = ipt_bandeira.value
+            vr_plano = Number(ipt_plano.value)
+            vr_gastoPlano = vr_plano
+            
+
+            if (vr_bandeira == 'Vermelha') {
+                vr_kwh = 1.15
+                vr_gastoConsumo = vr_consumo * vr_kwh
+            }
+            if (vr_bandeira == 'Verde') {
+                vr_kwh = 0.75
+                vr_gastoConsumo = vr_consumo * vr_kwh
+            }
+            if (vr_plano == 0) {
+                vr_gastoPlano = 0
+            }
+            if (vr_plano <= 200) {
+                vr_gastoPlano = vr_gastoPlano + 40
+            }
+            if (vr_plano > 200) {
+                vr_gastoPlano = vr_gastoPlano - 40
+            }
+
+            vr_total = vr_gastoConsumo + vr_gastoPlano 
+            vr_porcentagemConsumo = (vr_gastoConsumo / vr_total) * 100
+            vr_porcentagemPlano = (vr_gastoPlano / vr_total) * 100
+            /* Variáveis definidas após o IF para constar a mudança de valores nas outras variáveis */
+
+            div_msg.innerHTML = `<br>Gasto total de despensas mensal: ${vr_total}<br>
+                                Com o consumo de ${vr_consumo} kWh na bandeira <b>${vr_bandeira}</b>, a conta de energia totaliza R$ ${vr_gastoConsumo.toFixed(2)}, representando ${vr_porcentagemConsumo.toFixed(1)}% do total de despesas <br>
+                                Com o consumo de ${vr_plano} MB de Internet, o valor do plano de internet totaliza R$ ${vr_gastoPlano.toFixed(2)}, representando ${vr_porcentagemPlano.toFixed(1)}% do total de despesas`
+        }
+
+    </script>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem</title>
+</head>
+<body>
+    
+    <h1>Contagem Simples</h1>
+
+    <button onclick="contar()">Contar</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+        let vr_contagem = 0
+
+        function contar() {
+
+            while (vr_contagem < 15) {
+                vr_contagem++
+                div_msg.innerHTML += `<br>Número contado: ${vr_contagem}`
+            }
+        }
+
+    </script>
+
+</html>

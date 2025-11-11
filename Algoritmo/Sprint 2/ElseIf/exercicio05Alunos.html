@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos</title>
+</head>
+<body>
+
+    <h1>Classificação de Alunos</h1>
+
+    Insira a nota do aluno <input type="text" id="ipt_nota">
+    <br><br>
+
+    <button onclick="classificarAluno()">Classificar aluno</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function classificarAluno() {
+        var vr_nota = Number(ipt_nota.value)
+
+        if (vr_nota <= 5) {
+            div_msg.innerHTML = 'Aluno precisa de muita ajuda'
+        } else if (vr_nota <= 7) {
+            div_msg.innerHTML = 'Aluno na média'
+        } else if (vr_nota <= 9.5) {
+            div_msg.innerHTML = 'Aluno acima da média'
+        } else if (vr_nota > 9.5) {
+            div_msg.innerHTML = 'Aluno fora da curva'
+        }
+    }
+
+</script>
+
+</html>

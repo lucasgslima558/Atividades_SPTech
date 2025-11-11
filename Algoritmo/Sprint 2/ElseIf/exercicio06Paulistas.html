@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times</title>
+</head>
+
+<body>
+
+    <h1>Times paulistas</h1>
+
+    Qual dos seguintes times você torce?
+    <br> (São Paulo, Palmeiras, Corinthians, Santos ou Juventus)
+    <br> <input type="text" id="ipt_time">
+
+    <button onclick="analisarTime()">Fale sobre esse time</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+</body>
+
+<script>
+
+    function analisarTime() {
+        var vr_time = ipt_time.value
+
+        if (vr_time == 'Corinthians') {
+            div_msg.innerHTML = '<span style="color: white; background-color: black;">Salve o Corinthians</span>'
+
+        } else if (vr_time == 'Palmeiras') {
+            div_msg.innerHTML = '<span style="color: white; background-color: green;">Salve o alviverde imponente</span>'
+
+        } else if (vr_time == 'Santos') {
+            div_msg.innerHTML = '<span style="color: black; background-color: white;">Agora quem dá a bola é o Santos</span>'
+
+        } else if (vr_time == 'São Paulo') {
+            div_msg.innerHTML = '<span style="color: red; background-color: black;">Salve o Tricolor paulista</span>'
+
+        } else {
+            div_msg.innerHTML = '<span style="color: white; background-color: maroon;">Moleque Travesso</span>'
+        }
+    }
+
+</script>
+
+</html>

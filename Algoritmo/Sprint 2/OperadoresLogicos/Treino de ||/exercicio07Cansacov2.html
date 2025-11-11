@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cansaço v2</title>
+</head>
+
+<body>
+
+    <h1>Calculadora de cansaço aprimorada da SPTech</h1>
+
+    Insira a sua forma de transporte:
+    <select id="forma_transporte">
+        <option value="0">Selecione...</option>
+        <option value="1">Ônibus</option>
+        <option value="2">Metrô</option>
+        <option value="3">Carro</option>
+        <option value="4">Bicicleta</option>
+    </select>
+    <br><br>
+
+    Distância da faculdade (KM): <input type="text" id="ipt_distancia">
+    <br><br>
+
+    <button onclick="calcularCansaco()">Calcular cansaço</button>
+    <br><br>
+
+</body>
+
+<script>
+
+    function calcularCansaco() {
+        var vr_transporte_escolhido = Number(forma_transporte.value)
+        var vr_distancia = Number(ipt_distancia.value)
+
+        if (vr_transporte_escolhido == 0 || ipt_distancia.value == '') {
+            alert('Colabore com o código! Verifique o meio de transporte e a distância.')
+        } else {
+
+            if (vr_distancia <= 10) {
+                if (vr_transporte_escolhido == 3 || vr_transporte_escolhido == 2 || vr_transporte_escolhido == 1) {
+                    alert('Tá tranks...')
+                } else {
+                    alert('É... um pouco cansado...')
+                }
+
+            } else if (vr_distancia > 10) {
+                if (vr_transporte_escolhido == 3) {
+                    alert('É... um pouco cansado...')
+                } else if (vr_transporte_escolhido == 1 || vr_transporte_escolhido == 2) {
+                    alert('Bem cansado...')
+                } else if (vr_transporte_escolhido == 4) {
+                    alert('Vish... tá só o pó...')
+                }
+                
+            } else {
+                alert('Valores incorretos')
+            }
+        }
+    }
+
+</script>
+
+</html>

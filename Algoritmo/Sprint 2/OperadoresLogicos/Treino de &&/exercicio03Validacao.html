@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas</title>
+</head>
+<body>
+    
+    <h1>Validação de Notas</h1>
+
+    Insira a nota de um aluno: <input type="text" id="ipt_nota">
+    <br><br>
+
+    <button onclick="avaliarAluno()">Avaliar aluno</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    
+    function avaliarAluno() {
+        var vr_nota = Number(ipt_nota.value)
+
+        if (vr_nota >= 0 && vr_nota <= 10) {
+            alert('Nota válida!')
+        } else {
+            alert('Onde já se viu uma nota menor que 0 e maior que 10?!')
+        }
+    }
+
+</script>
+
+</html>

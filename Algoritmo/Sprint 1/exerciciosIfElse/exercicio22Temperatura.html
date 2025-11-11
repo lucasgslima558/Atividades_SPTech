@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperatura</title>
+</head>
+<body>
+    
+    <h1> Análise de temperatura </h1>
+
+    Insira a temperatura do ambiente: <input type="text" id="ipt_temperatura">
+    <br>
+
+    <button onclick="verificarClima()">Verificar clima</button>
+    <br>
+
+    <div id="div_msg"></div>
+    
+</body>
+
+    <script>
+
+        function verificarClima() {
+            vr_temperatura = Number(ipt_temperatura.value)
+
+            if (vr_temperatura < 10) {
+                div_msg.innerHTML = `Temperatura apropriada para conservar o alimento.
+                                    <br> <img src="img/maca.jpg" alt="">`
+            }
+            if (vr_temperatura >= 10) {
+                div_msg.innerHTML = `Temperatura inapropriada para conservar o alimento.
+                                    <br> <img src="img/macapodre.jpg" alt="">`
+            }
+        }
+
+    </script>
+
+</html>

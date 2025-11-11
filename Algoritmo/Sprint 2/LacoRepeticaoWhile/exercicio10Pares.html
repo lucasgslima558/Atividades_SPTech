@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pares</title>
+</head>
+
+<body>
+
+    <h1>Pares no Intervalo</h1>
+
+    Insira um intervalo crescente (primeiro número: inicial, segundo número: final) 
+    <input type="text" id="ipt_intervaloInicial"> 
+    <input type="text" id="ipt_intervaloFinal">
+    <br><br>
+
+    <button onclick="verificarPares()">S2 Pares</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contador = 0
+
+    function verificarPares() {
+        var vr_intervaloInicial = Number(ipt_intervaloInicial.value)
+        var vr_intervaloFinal = Number(ipt_intervaloFinal.value)
+        vr_contador = vr_intervaloInicial
+
+        while (vr_contador < vr_intervaloFinal) {
+            vr_contador++
+
+            if (vr_contador % 2 == 0) {
+                div_msg.innerHTML += `<br>Número par: ${vr_contador}`
+            }
+        }
+
+    }
+
+</script>
+
+</html>

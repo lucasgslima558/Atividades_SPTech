@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilotos</title>
+</head>
+
+<body>
+
+    <h1>Seleção de Pilotos</h1>
+
+    Insira a altura mínima desejada: <input type="text" id="ipt_alturaMinima">
+    <br><br>
+
+    Insira a altura máxima desejada: <input type="text" id="ipt_alturaMaxima">
+    <br><br>
+
+    Insira o nome do candidato: <input type="text" id="ipt_nome">
+    <br><br>
+
+    Insira a altura do candidato: <input type="text" id="ipt_altura">
+    <br><br>
+
+    <button onclick="verificarCandidato()">Verificar Candidato</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarCandidato() {
+        var vr_alturaMinima = Number(ipt_alturaMinima.value)
+        var vr_alturaMaxima = Number(ipt_alturaMaxima.value)
+        var vr_nome = ipt_nome.value
+        var vr_altura = Number(ipt_altura.value)
+
+        if (vr_alturaMinima < 1 || vr_alturaMaxima < vr_alturaMinima || vr_alturaMinima == vr_alturaMaxima) {
+            alert('Intervalo da altura da seleção é invalida! A altura inicial deve ser maior que 1 e a altura final deve ser maior que a altura inicial.')
+        } else if (vr_nome == '' || vr_altura == 0) {
+            alert('Preencha os campos nome e altura!')
+        } else {
+            if (vr_altura > vr_alturaMaxima || vr_altura < vr_alturaMinima) {
+                div_msg.innerHTML += `<br>Infelizmente, o candidato ${vr_nome}, com a altura de ${vr_altura} metros, não atende os requisitos da seleção.`
+            } else {
+                div_msg.innerHTML += `<br>O candidato ${vr_nome}, com a altura de ${vr_altura} metros, participará do processo de seleção de piloto`
+            }
+        }
+    }
+
+</script>
+
+</html>

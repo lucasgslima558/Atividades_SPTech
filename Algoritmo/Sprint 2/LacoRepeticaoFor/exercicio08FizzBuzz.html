@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FizzBuzz</title>
+</head>
+<body>
+
+    <h1>Problema do FizzBuzz</h1>
+
+    Abaixo iremos resolver o clássico problema do FizzBuzz.
+    <br>
+    Regras do FizzBuzz:
+    <br>
+    Para números de 1 a 100:
+    <br>
+        Se o número for múltiplo de 3, exiba "Fizz".
+    <br>
+        Se o número for múltiplo de 5, exiba "Buzz".
+    <br>
+        Se o número for múltiplo de 3 e 5, exiba "FizzBuzz".
+    <br>
+        Caso contrário, exiba o próprio número.
+    <br>
+    <button onclick="verificarFuzz()">Teste o problema!</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarFuzz() {
+        
+        for (let vr_contadorFuzz = 1; vr_contadorFuzz <= 100; vr_contadorFuzz++) {
+
+            if (vr_contadorFuzz % 3 == 0 && vr_contadorFuzz % 5 == 0) {
+                div_msg.innerHTML += `<br>FizzBuzz`
+            } else if (vr_contadorFuzz % 3 == 0) {
+                div_msg.innerHTML += `<br>Fizz`
+            } else if (vr_contadorFuzz % 5 == 0) {
+                div_msg.innerHTML += `<br>Buzz`
+            } else {
+                div_msg.innerHTML += `<br>${vr_contadorFuzz}`
+            }
+
+        }
+
+    }
+
+</script>
+
+</html>

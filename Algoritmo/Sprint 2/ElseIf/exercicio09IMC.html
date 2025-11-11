@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMC</title>
+</head>
+<body>
+
+    <h1>Índice de Massa Corporal</h1>
+
+    Insira o peso do usuário <input type="text" id="ipt_peso">
+    <br><br>
+
+    Insira a altura do usuário <input type="text" id="ipt_altura">
+    <br><br>
+
+    <button onclick="calcularIMC()">Calcular IMC</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function calcularIMC() {
+        var vr_peso = Number(ipt_peso.value)
+        var vr_altura = Number(ipt_altura.value)
+        vr_imc = vr_peso / (vr_altura * vr_altura)
+
+        if (vr_imc <= 18.5) {
+            div_msg.innerHTML = 'Você está abaixo do peso'
+        } else if (vr_imc <= 24.9) {
+            div_msg.innerHTML = 'Você está no peso normal'
+        } else if (vr_imc <= 29.9) {
+            div_msg.innerHTML = 'Você está acima do peso'
+        } else if (vr_imc > 29.9) {
+            div_msg.innerHTML = 'Você está obeso'
+        } else {
+            div_msg.innerHTML = 'Valor inválido'
+        }
+    }
+
+</script>
+
+</html>

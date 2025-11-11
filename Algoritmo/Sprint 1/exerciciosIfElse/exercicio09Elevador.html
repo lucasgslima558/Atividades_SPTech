@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevador</title>
+</head>
+
+    <style>
+
+        #mensagemPeso{
+            color: blue;
+        }
+
+    </style>
+
+<body>
+    
+    <h1>Controle de peso no elevador</h1>
+
+    Insira a quantidade de homens que entraram no elevador: <input type="text" id="ipt_homem">
+    <br>
+
+    Insira a quantidade de mulheres que entraram no elevador: <input type="text" id="ipt_mulher">
+    <br>
+
+    <button onclick="analisarPeso()">Analisar peso</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function analisarPeso() {
+            vr_homem = Number(ipt_homem.value) * 80
+            vr_mulher = Number(ipt_mulher.value) * 60
+            vr_peso = vr_homem + vr_mulher
+
+            div_msg.innerHTML = `Este elevador suporta 800 KG e o peso estimado desta lotação é de ${vr_peso}KG.`
+
+            if (vr_peso > 800) {
+                div_msg.innerHTML += `<br> <b> <span id="mensagemPeso"> Será necessário que alguém desça para que o elevador se movimente. </span> </b>`
+            }
+        }
+
+    </script>
+
+</html>

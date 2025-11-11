@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas</title>
+</head>
+<body>
+    
+    <h1> Análise de média de notas </h1>
+
+    Insira a primeira nota do aluno: <input type="text" id="ipt_nota1">
+    <br>
+
+    Insira a segunda nota do aluno: <input type="text" id="ipt_nota2">
+    <br>
+
+    <button onclick="verificarSituacao()">Verificar situação</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function verificarSituacao() {
+            vr_nota1 = Number(ipt_nota1.value)
+            vr_nota2 = Number(ipt_nota2.value)
+
+            vr_media = (vr_nota1 + vr_nota2) / 2
+
+            if (vr_media >= 6) {
+                alert("Parabéns, aprovado!")
+            }
+            if (vr_media < 6) {
+                alert("Tente outra vez...")
+            }
+        }
+
+    </script>
+
+</html>

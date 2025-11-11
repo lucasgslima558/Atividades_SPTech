@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcelamento</title>
+</head>
+
+<body>
+
+    <h1>Análise de Parcelamento de Compra</h1>
+
+    Insira a forma de pagamento: 
+    <select id="forma_pag">
+        <option value="0">Selecione...</option>
+        <option value="1">Dinheiro</option>
+        <option value="2">Cartão de Débito</option>
+        <option value="3">Cartão de Crédito</option>
+        <option value="4">Boleto</option>
+    </select>
+    <br><br>
+
+    <button onclick="analisarCompra()">Analisar compra</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    
+    function analisarCompra() {
+        var forma_pag_escolhida = Number(forma_pag.value)
+
+        if (forma_pag_escolhida == 0) {
+            alert('Por favor selecionar uma das formas de pagamento')
+        } else if (forma_pag_escolhida == 1 || forma_pag_escolhida == 2) {
+            alert('Você téra que pagar a vista.')
+        } else if (forma_pag_escolhida == 3 || forma_pag_escolhida == 4) {
+            alert('Pagamento poderá ser parcelado.')
+        } else {
+            alert('Erro na validação do código')
+        }
+}
+
+</script>
+
+</html>

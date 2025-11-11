@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+</head>
+
+<body>
+
+    <h1>Estoque de Produtos com Relatório de Preço de Venda</h1>
+
+    Insira o nome do produto: <input type="text" id="ipt_nomeProduto"> <br>
+
+    Insira o preço do produto: <input type="number" id="ipt_precoProduto"> <br>
+
+    <button onclick="analisarEstoque()">Relatório de Estoque</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let ar_listaNomeProduto = []
+    let ar_listaPrecoProduto = []
+    let vr_maiorPreco = 0
+    let vr_menorPreco = 1000
+    let vr_produtoMaiorPreco = ''
+    let vr_produtoMenorPreco = ''
+    let vr_valorCompraTotal = 0
+    let vr_valorVendaTotal = 0
+
+    function analisarEstoque() {
+        let vr_nomeProduto = ipt_nomeProduto.value
+        let vr_precoProduto = Number(ipt_precoProduto.value)
+        let vr_precoVenda = vr_precoProduto * 1.25
+        ar_listaNomeProduto.push(vr_nomeProduto)
+        ar_listaPrecoProduto.push(vr_precoProduto)
+
+        if (vr_nomeProduto == '' || vr_precoProduto <= 0) {
+            alert('Inserção errada. Valide se inseriu um nome de produto ou se o preço é menor ou igual a zero antes de prosseguir!')
+        } else {
+
+            if (vr_precoProduto > vr_maiorPreco) {
+                vr_maiorPreco = vr_precoProduto
+                vr_produtoMaiorPreco = vr_nomeProduto
+            }
+
+            if (vr_precoProduto < vr_menorPreco) {
+                vr_menorPreco = vr_precoProduto
+                vr_produtoMenorPreco = vr_nomeProduto
+            }
+
+            div_msg.innerHTML = `Total de produtos: ${ar_listaNomeProduto.length}<br><br>`
+
+            vr_valorCompraTotal += vr_precoProduto
+            vr_valorVendaTotal += vr_precoVenda
+            let vr_mediaPrecoVenda = vr_valorVendaTotal / ar_listaNomeProduto.length
+
+            for (let vr_contadorProdutos = 0; vr_contadorProdutos < ar_listaNomeProduto.length; vr_contadorProdutos++) {
+                div_msg.innerHTML += `<br>Produto ${vr_contadorProdutos + 1}: ${ar_listaNomeProduto[vr_contadorProdutos]}<br><br>Preço de compra: ${ar_listaPrecoProduto[vr_contadorProdutos].toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}. Vender por ${(ar_listaPrecoProduto[vr_contadorProdutos] * 1.25).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}<br><br>`
+            }
+
+            div_msg.innerHTML += `<br><br><br>Produto mais caro: ${vr_produtoMaiorPreco}, ${vr_maiorPreco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}<br>Produto mais barato: ${vr_produtoMenorPreco}, ${vr_menorPreco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}<br>Preço total de compra dos produtos: ${vr_valorCompraTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}<br>Média de preço de venda dos produtos: ${vr_mediaPrecoVenda.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`
+        }
+    }
+
+</script>
+
+</html>

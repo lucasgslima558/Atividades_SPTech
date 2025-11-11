@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+</head>
+
+<body>
+
+    <h1>Estoque de Produtos com Relatório de Preço de Venda</h1>
+
+    Insira o nome do produto: <input type="text" id="ipt_nomeProduto"> <br>
+
+    Insira o preço do produto: <input type="number" id="ipt_precoProduto"> <br>
+
+    <button onclick="analisarEstoque()">Relatório de Estoque</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let ar_listaNomeProduto = []
+    let ar_listaPrecoProduto = []
+
+    function analisarEstoque() {
+        let vr_nomeProduto = ipt_nomeProduto.value
+        let vr_precoProduto = Number(ipt_precoProduto.value)
+        ar_listaNomeProduto.push(vr_nomeProduto)
+        ar_listaPrecoProduto.push(vr_precoProduto)
+
+        if (vr_nomeProduto == '' || vr_precoProduto <= 0) {
+            alert('Inserção errada. Valide se inseriu um nome de produto ou se o preço é menor ou igual a zero antes de prosseguir!')
+        } else {
+            div_msg.innerHTML = `Total de produtos: ${ar_listaNomeProduto.length}<br><br>`
+
+            for (let vr_contadorProdutos = 0; vr_contadorProdutos < ar_listaNomeProduto.length; vr_contadorProdutos++) {
+                div_msg.innerHTML += `<br>Produto ${vr_contadorProdutos + 1}: ${ar_listaNomeProduto[vr_contadorProdutos]}<br>Preço de compra: ${ar_listaPrecoProduto[vr_contadorProdutos].toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}. Vender por ${(ar_listaPrecoProduto[vr_contadorProdutos] * 1.25).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}`
+            }
+        }
+    }
+
+</script>
+
+</html>

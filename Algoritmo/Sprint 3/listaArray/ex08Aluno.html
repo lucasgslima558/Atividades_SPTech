@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+</head>
+<body>
+    
+    <h1>Cadastro de Alunos</h1>
+
+    Insira o nome do aluno <input type="text" id="ipt_aluno"> <br>
+
+    <button onclick="cadastrarAluno()">Cadastrar aluno</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let ar_listaAluno = []
+
+    function cadastrarAluno() {
+        let vr_aluno = ipt_aluno.value
+        ar_listaAluno.push(vr_aluno)
+
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorAluno = ar_listaAluno.length - 1; vr_contadorAluno >= 0; vr_contadorAluno--) {
+            div_msg.innerHTML += `<br>${ar_listaAluno[vr_contadorAluno]}`
+        }
+    }
+
+</script>
+
+</html>

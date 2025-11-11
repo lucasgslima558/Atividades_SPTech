@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNH</title>
+</head>
+<body>
+    
+    <h1> Análise de CNH </h1>
+
+    Insira seu nome: <input type="text" id="ipt_nome">
+    <br>
+
+    Insira sua idade: <input type="text" id="ipt_idade">
+    <br>
+
+    <button onclick="avaliarAluno()">Avaliar aluno</button>
+
+    <div id="div_msg">  </div>
+
+</body>
+
+    <script>
+
+        function avaliarAluno() {
+            vr_nome = ipt_nome.value
+            vr_idade = Number(ipt_idade.value)
+
+            if (vr_idade >= 18) {
+                div_msg.innerHTML = `${vr_nome}, vamos tirar a CNH?` 
+            } else {
+                div_msg.innerHTML = `${vr_nome}, vai jogar PlayStation!`
+            }
+        }
+
+    </script>
+
+</html>

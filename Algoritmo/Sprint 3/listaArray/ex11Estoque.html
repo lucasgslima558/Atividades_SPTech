@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+</head>
+<body>
+    
+    <h1>Controle de Estoque</h1>
+
+    Insira o preço do produto: <input type="number" id="ipt_precoProduto"> <br>
+
+    <button onclick="cadastrarPreco()">Cadastrar</button> <br> <br>
+
+    <button onclick="atualizarEstoque()">Atualizar Estoque</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_precoProduto = 0
+    let vr_precoTotal = 0
+    let ar_listaPreco = []
+
+    function cadastrarPreco() {
+        vr_precoProduto = Number(ipt_precoProduto.value)
+        vr_precoTotal += vr_precoProduto
+        ar_listaPreco.push(vr_precoProduto)
+    }
+
+    function atualizarEstoque() {
+        div_msg.innerHTML = ''
+
+        for (vr_contadorPreco = ar_listaPreco.length - 1; vr_contadorPreco >= 0; vr_contadorPreco--) {
+            div_msg.innerHTML += `<br>Preço produto Nº${vr_contadorPreco + 1}: ${ar_listaPreco[vr_contadorPreco]}`
+        }
+
+        div_msg.innerHTML += `<br><br>Você tem ${ar_listaPreco.length} produtos cadastrados em estoque<br>Seu estoque vale ${vr_precoTotal.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}`
+    }
+
+</script>
+
+</html>

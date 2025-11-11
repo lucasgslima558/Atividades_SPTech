@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheque</title>
+</head>
+
+    <style>
+        
+        #saldoMenor{
+            color: red;
+        }
+
+    </style>
+
+<body>
+    
+    <h1>Cheque especial</h1>
+
+    Insira o saldo da conta: <input type="text" id="ipt_saldoPre">
+    <br>
+
+    Insira o valor da retirada: <input type="text" id="ipt_debito">
+    <br>
+
+    <button onclick="analisarConta()"> Analisar conta </button>
+
+    <div id="div_msg">  </div>
+
+</body>
+
+<script>
+
+    function analisarConta() {
+        vr_saldoPre = Number(ipt_saldoPre.value)
+        vr_debito = Number(ipt_debito.value)
+        vr_saldoPos = vr_saldoPre - vr_debito
+
+        div_msg.innerHTML = `<br>O saldo atual da conta corrente é ${vr_saldoPos}`
+
+        if (vr_saldoPos < 0) {
+            div_msg.innerHTML = `<b> <span id="saldoMenor"> <br> O saldo atual da conta corrente é ${vr_saldoPos} </span> </b>`
+        }
+    }
+
+</script>
+
+</html>

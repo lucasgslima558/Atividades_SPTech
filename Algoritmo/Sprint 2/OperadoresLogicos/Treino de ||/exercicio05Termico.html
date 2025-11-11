@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Térmico</title>
+</head>
+
+<body>
+
+    <h1>Alerta de Desconforto Térmico</h1>
+
+    Insira a temperatura atual: <input type="text" id="ipt_temperatura">
+    <br><br>
+
+    <button onclick="analisarClima()">Analisar clima</button>
+    <br><br>
+
+</body>
+
+<script>
+    
+    function analisarClima() {
+        var vr_temperatura = Number(ipt_temperatura.value)
+
+        if (vr_temperatura < 21 || vr_temperatura > 24) {
+            alert('Alerta de desconforto!')
+            if (vr_temperatura < 21) {
+                alert('As pessoas vão ter hipotermia!')
+            } else if (vr_temperatura > 24) {
+                alert('As pessoas vão ter hipertermia!')
+            }
+        } else {
+            // Nada acontece.
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequência</title>
+</head>
+<body>
+    
+    <h1> Análise de frequência de aluno </h1>
+
+    Insira a frequência do aluno: <input type="text" id="ipt_frequencia">
+    <br>
+
+    <button onclick="analisarFrequencia()">Analisar frequência</button>
+    <br>
+
+    <div id="div_msg"></div>
+
+    
+    
+
+</body>
+
+    <script>
+
+        function analisarFrequencia() {
+            vr_frequencia = Number(ipt_frequencia.value)
+
+            if (vr_frequencia < 50) {
+                div_msg.innerHTML = `<img src="img/alunodorminhoco.jpg" alt="">`
+            }
+            if (vr_frequencia >= 50) {
+                div_msg.innerHTML = `<img src="img/alunoestudioso.jpg" alt="">`
+            }
+        }
+
+    </script>
+
+</html>

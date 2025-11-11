@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming</title>
+</head>
+<body>
+    
+    <h1>Controle de horas assistindo streaming</h1>
+
+    Insira a última série que você assistiu: <input type="text" id="ipt_serie">
+    <br>
+
+    Insira o total de episódios que você assistiu dessa série: <input type="text" id="ipt_episodios">
+    <br>
+
+    <button onclick="verificarNivel()">Verificar nível</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarNivel() {
+        vr_serie = ipt_serie.value
+        vr_episodios = Number(ipt_episodios.value)
+        vr_tempoConsumido = vr_episodios * 22
+
+
+        div_msg.innerHTML = `<br>Vejo que você gosta da série ${vr_serie}.`
+
+        if (vr_tempoConsumido > 1800) {
+            div_msg.innerHTML += `<br>Uau, você realmente gosta dessa série!` 
+        }
+    }
+
+</script>
+
+</html>

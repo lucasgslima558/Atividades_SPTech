@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida</title>
+</head>
+
+<body>
+
+    <h1>Fases da Vida</h1>
+
+    Insira a sua idade: <input type="number" id="ipt_idade" onkeyup="verificarIdade()"> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarIdade() {
+        let vr_idade = Number(ipt_idade.value)
+
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorIdade = 0; vr_contadorIdade <= vr_idade; vr_contadorIdade++) {
+
+            if (vr_contadorIdade >= 0 && vr_contadorIdade <= 4) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Primeira infância)`
+
+            } else if (vr_contadorIdade > 4 && vr_contadorIdade <= 6) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Pré-escolar)`
+
+            } else if (vr_contadorIdade > 6 && vr_contadorIdade <= 10) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Segunda infância)`
+
+            } else if (vr_contadorIdade > 10 && vr_contadorIdade <= 18) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Adolescência)`
+
+            } else if (vr_contadorIdade > 18 && vr_contadorIdade <= 50) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Adulto)`
+
+            } else if (vr_contadorIdade > 50 && vr_contadorIdade <= 100) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Melhor idade)`
+
+            } else if (vr_contadorIdade > 100) {
+                div_msg.innerHTML += `<br>${vr_contadorIdade} anos (Matusalém)`
+
+            } else {
+                div_msg.innerHTML += `Valor inválido!`
+            }
+
+        }
+    }
+
+</script>
+
+</html>

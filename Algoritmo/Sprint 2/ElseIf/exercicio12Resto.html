@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisão</title>
+</head>
+
+<body>
+
+    <h1>Resto da Divisão</h1>
+
+    Insira um número <input type="text" id="ipt_num1">
+    <br><br>
+
+    <button onclick="analisarNumero()">Múltiplo de 5</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisarNumero() {
+        var vr_num1 = Number(ipt_num1.value)
+        vr_divisao = vr_num1 % 5
+
+        if (vr_num1 < 0) {
+            alert('Digite um número maior que zero.')
+        } else {
+            if (vr_divisao == 0) {
+                div_msg.innerHTML = 'Perfeito, esse número é múltiplo de cinco!'
+            } else if (vr_divisao == 1) {
+                div_msg.innerHTML = 'Vich, sobrou um...'
+            } else if (vr_divisao == 2) { 
+                div_msg.innerHTML = 'Para esse o resto é dois.'
+            } else if (vr_divisao == 3) {
+                div_msg.innerHTML = 'Com mais dois daria certo...'
+            } else if (vr_divisao == 4) {
+                div_msg.innerHTML = 'Só faltou 1 para ser múltiplo de 5.'
+            }
+        }
+    }
+
+</script>
+
+</html>

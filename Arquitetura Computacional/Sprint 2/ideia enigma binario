@@ -1,0 +1,79 @@
+1. Palavra: NÃO OLHE A DESGRAÇA DA MINHA TELA
+
+1. Converter para Binário
+2. Inverter cada primeiro e terceiro bit (exemplo: 11111 -> 01101)
+3. Ordenar números com base nas posições na ordem de números primos, as regras se aplicam ao dois conjuntos de 4 bits por palavra
+    Posição 2: Inverter posição do primeiro e do terceiro número
+    Posição 3: Trocar primeiro, terceiro e quartos números por 0 
+    Posição 5: Trocar primeiro, terceiro e quartos números por 1
+    Posição 7: Inverter a ordem dos bits
+    Posição 11: Inverter o valor dos bits
+    Posição 13: Trocar todos os números por 1     
+    Posição 17: Trocar todos os números por 0
+    Posição 19: Inverter posição do segundo e quarto número
+4. Converter para hexadecimal
+5. Descobrir o sentido da vida
+
+Palavra: D3DFDEC326C7FF8AD9CF00CFD8C58B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TESTE
+
+1. Converter para Binário
+   0101 0100 | 0110 0101 | 0110 1110 | 0110 1000 | 0110 1111 | 0010 0000
+   0110 0001 | 0111 0101 | 0111 0100 | 0110 1001 | 0111 0011 | 0110 1101 | 0110 1111 | 0010 0000
+   0111 0011 | 0110 0101 | 0111 0110 | 0110 0101 | 0111 0010 | 0110 1111 | 0010 0001
+
+2. Inverter cada primeiro e terceiro bit (exemplo: 11111 -> 01101)
+   1111 1110 | 1100 1111 | 1101 0100 | 1100 0010 | 1100 0101 | 1000 1010
+   1100 1011 | 1101 1111 | 1101 1110 | 1100 0011 | 1101 1001 | 1100 0111 | 1100 0101 | 1000 1010
+   1101 1001 | 1100 1111 | 1101 1100 | 1100 1111 | 1101 1000 | 1100 0101 | 1000 1011
+
+    111111100110111100000100110000101111111110001010110100111101111111011110110000110010011011000111111111111000101011011001110011110000000011001111110110001100010110001011
+
+3. Ordenar números com base nas posições na ordem de números primos, as regras se aplicam ao dois conjuntos de 4 bits por palavra
+    
+    Posição 2: Inverter posição do primeiro e do terceiro número
+    R: 0110 1111
+
+    Posição 3: Trocar primeiro, terceiro e quartos números por 0
+    R: 0000 0100
+    
+    Posição 5: Trocar primeiro, terceiro e quartos números por 1
+    R: 1111 1111
+
+    Posição 7: Inverter a ordem dos bits
+    R: 1101 0011
+
+    Posição 11: Inverter o valor dos bits
+    R: 0010 0110
+
+    Posição 13: Trocar todos os números por 1  
+    R: 1111 1111    
+
+    Posição 17: Trocar todos os números por 0
+    R: 0000 0000
+
+    Posição 19: Inverter posição do segundo e quarto número
+    R: 1101 1000
+
+4. Converter para hexadecimal
+R: D3DFDEC326C7FF8AD9CF00CFD8C58B
+
+5. Descobrir a fonte de alegria permanente e revelar ela para os necessitados

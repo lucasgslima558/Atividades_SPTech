@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos</title>
+</head>
+<body>
+    
+    <h1>Cadastro de Projetos</h1>
+
+    Insira o nome de cada projeto que criou na vida: <input type="text" id="ipt_projeto"> <br>
+
+    <button onclick="adicionarProjeto()">Adicionar Projeto</button> <br> <br>
+
+    <button onclick="mostrarProjetos()">Mostrar Projetos</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+    <div id="div_listaProjeto"></div>
+
+</body>
+
+<script>
+    let vr_projeto = ''
+    let ar_listaProjeto = []
+    let vr_contadorProjeto = 0
+
+    function adicionarProjeto() {
+        let vr_nivelExperiencia = ''
+        vr_projeto = ipt_projeto.value
+        ar_listaProjeto.push(vr_projeto)
+
+        vr_contadorProjeto++
+
+        if (vr_contadorProjeto >= 0 && vr_contadorProjeto <= 4) {
+            vr_nivelExperiencia = 'Júnior'
+        } else if (vr_contadorProjeto >= 5 && vr_contadorProjeto <= 12) {
+            vr_nivelExperiencia = 'Pleno'
+        } else {
+            vr_nivelExperiencia = 'Sênior'
+        }
+
+        div_msg.innerHTML += `<br>Você já fez ${vr_contadorProjeto} projetos. Por isso você é um profissional ${vr_nivelExperiencia}.`
+
+    }
+
+    function mostrarProjetos() {
+        div_listaProjeto.innerHTML = ''
+
+        for (let vr_contadorListaProjeto = ar_listaProjeto.length - 1; vr_contadorListaProjeto >= 0; vr_contadorListaProjeto--) {
+            div_listaProjeto.innerHTML += `<br>${ar_listaProjeto[vr_contadorListaProjeto]}`
+        }
+    }
+
+</script>
+
+</html>

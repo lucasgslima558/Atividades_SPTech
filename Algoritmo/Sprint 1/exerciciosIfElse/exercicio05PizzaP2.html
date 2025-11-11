@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza</title>
+</head>
+
+<style>
+
+    #div_msg2{
+        color: red;
+    }
+
+</style>
+
+<body>
+    
+    <h1>Rola a pizza?</h1>
+
+    Insira o valor da pizza: <input type="text" id="ipt_valor">
+    <br><br>
+
+    Insira a quantidade de amigos: <input type="text" id="ipt_amigos">
+    <br><br>
+
+    <button onclick="calculoPizza()">Rola a pizza?</button>
+
+    <div id="div_msg"></div>
+    <div id="div_msg2"></div>
+
+</body>
+
+<script>
+
+    function calculoPizza() {
+        
+        vx_valor = Number(ipt_valor.value)
+        vx_amigos = Number(ipt_amigos.value)
+
+        vx_parcelas = vx_valor / vx_amigos        
+
+        div_msg.innerHTML = `<br>Cada amigo vai pagar R$${vx_parcelas}`
+
+        if (vx_parcelas >= 20.00) {
+            div_msg2.innerHTML += '<b><br>Deu ruim! Pizza muito cara!</b>'
+        }
+
+    }
+
+</script>
+
+</html>

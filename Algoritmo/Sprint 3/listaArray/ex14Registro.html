@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+</head>
+<body>
+    
+    <h1>Registro de Números</h1>
+
+    Digite um número qualquer: <input type="number" id="ipt_numero"> <br>
+
+    <button onclick="analisarHistorico()">Analisar Histórico</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let ar_listaNumero = []
+    let vr_maiorNumero = 0
+    let vr_menorNumero = 1000
+
+    function analisarHistorico() {
+        let vr_numero = Number(ipt_numero.value)
+        ar_listaNumero.push(vr_numero)
+        
+        if (vr_numero > vr_maiorNumero) {
+            vr_maiorNumero = vr_numero
+        }
+        if (vr_numero < vr_menorNumero) {
+            vr_menorNumero = vr_numero
+        }
+
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorNumero = 0; vr_contadorNumero < ar_listaNumero.length; vr_contadorNumero++) {
+            div_msg.innerHTML += `<br>${vr_contadorNumero + 1}º Número: ${ar_listaNumero[vr_contadorNumero]}`
+        }
+
+        div_msg.innerHTML += `<br><br>Maior número: ${vr_maiorNumero}`
+        div_msg.innerHTML += `<br>Menor número: ${vr_menorNumero}`
+    }
+
+</script>
+
+</html>

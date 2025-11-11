@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas</title>
+</head>
+<body>
+    
+    <h1>Caça às frutas</h1>
+
+    Insira o nome de uma fruta: <input type="text" id="ipt_fruta"> <br>
+
+    <button onclick="pesquisarFruta()">Pesquisar</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function pesquisarFruta() {
+        let vr_fruta = ipt_fruta.value
+        let ar_listaFrutas = ['Banana', 'Maçã', 'Uva']
+
+        if (ar_listaFrutas.indexOf(vr_fruta) >= 0) {
+            div_msg.innerHTML = `A fruta ${vr_fruta} existe na lista.`
+        } else {
+            div_msg.innerHTML = `Não existe a fruta ${vr_fruta} na lista.`
+        }
+    }
+
+</script>
+
+</html>

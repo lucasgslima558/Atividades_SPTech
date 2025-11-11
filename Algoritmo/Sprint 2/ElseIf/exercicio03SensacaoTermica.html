@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensação Térmica</title>
+</head>
+<body>
+
+        <h1>Sensação Térmica</h1>
+
+        Insira uma temperatura <input type="text" id="ipt_temperatura">
+        <br><br>
+
+        <button onclick="analisarTemperatura()">Analisar Temperatura</button>
+        <br><br>
+
+        <div id="div_msg"></div>
+</body>
+
+<script>
+    
+    function analisarTemperatura() {
+        var vr_temperatura = Number(ipt_temperatura.value)
+
+        if (vr_temperatura < 14) {
+            div_msg.innerHTML = 'Temperatura congelante'
+        } else if (vr_temperatura <= 21) {
+            div_msg.innerHTML = 'Temperatura fria'
+        } else if (vr_temperatura <= 24) {
+            div_msg.innerHTML = 'Temperatura confortável'
+        } else if (vr_temperatura <= 31) {
+            div_msg.innerHTML = 'Temperatura alta'
+        } else if (vr_temperatura > 31) {
+            div_msg.innerHTML = 'Temperatura escaldante'
+        }
+    }
+
+</script>
+
+</html>

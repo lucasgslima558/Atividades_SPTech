@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisibilidade</title>
+</head>
+<body>
+    
+    <h1> Teste de divisibilidade </h1>
+
+    Insira o primeiro número: <input type="text" id="ipt_num1">
+    <br>
+
+    Insira o segundo número: <input type="text" id="ipt_num2">
+    <br>
+
+    <button onclick="testar()">Testar</button>
+    <br>
+
+    <div id="div_msg"></div>
+
+    
+    
+
+</body>
+
+    <script>
+
+        function testar() {
+            vr_num1 = Number(ipt_num1.value)
+            vr_num2 = Number(ipt_num2.value)
+
+            if (vr_num1 % vr_num2 == 0) {
+                div_msg.innerHTML = '<img src="img/positivo.png" alt="">'
+            } else {
+                div_msg.innerHTML = '<img src="img/negativo.png" alt="">'
+            }
+        }
+
+    </script>
+
+</html>

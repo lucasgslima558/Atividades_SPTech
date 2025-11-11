@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas</title>
+</head>
+<body>
+    
+    <h1>Controle de notas</h1>
+
+    Insira o valor da primeira nota: <input type="text" id="ipt_nota1">
+    <br><br>
+
+    Insira o valor da segunda nota: <input type="text" id="ipt_nota2">
+    <br><br>
+
+    Insira o valor da terceira nota: <input type="text" id="ipt_nota3">
+    <br><br>
+
+    <button onclick="calculoMedia()">Analisar desempenho</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function calculoMedia() {
+        
+        vr_nota1 = Number(ipt_nota1.value)
+        vr_nota2 = Number(ipt_nota2.value)
+        vr_nota3 = Number(ipt_nota3.value)
+
+        vr_media = (vr_nota1 + vr_nota2 + vr_nota3) / 3
+
+        div_msg.innerHTML = `<br>Sua média foi de ${vr_media}.`
+
+        if (vr_media > 9.4) {
+            div_msg.innerHTML += '<br>Parabéns, você é fora de série!'
+        }
+
+    }
+
+</script>
+
+</html>

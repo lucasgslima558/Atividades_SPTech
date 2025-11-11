@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacidade</title>
+</head>
+
+<body>
+
+    <h1>Capacidade Flexível</h1>
+
+    Quantas pessoas irão entrar no carro? <input type="text" id="ipt_pessoas"> <br>
+
+    Quantas pessoas o veículo suporta? <input type="text" id="ipt_capacidade"> <br>
+
+    <button onclick="verificarCapacidade()">#Partiu Carona</button> <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarCapacidade() {
+        let vr_pessoas = Number(ipt_pessoas.value)
+        let vr_capacidade = Number(ipt_capacidade.value)
+
+        for (let vr_contadorPessoas = 1; vr_contadorPessoas <= vr_pessoas; vr_contadorPessoas++) {
+            
+            if (vr_contadorPessoas == 1) {
+                div_msg.innerHTML += `<br>Entrou o ${vr_contadorPessoas}º passageiro (que é o(a) motorista)`
+            } else if (vr_contadorPessoas <= vr_capacidade) {
+                div_msg.innerHTML += `<br>Entrou o ${vr_contadorPessoas}º passageiro`
+            } else {
+                div_msg.innerHTML += `<br>O ${vr_contadorPessoas}º passageiro terá que esperar!`
+            }
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Conforto Térmico</h1>
+
+    Insira a temperatura atual: <input type="text" id="ipt_temperatura">
+    <br><br>
+
+    <button onclick="analisarSituacao()">Ver situação</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisarSituacao() {
+        var vr_temperatura = Number(ipt_temperatura.value)
+
+        if (vr_temperatura >= 21 && vr_temperatura <= 24) {
+            alert('Temperatura confortável.')
+        } else {
+            alert('Colabore com o código!')
+        }
+    }
+
+</script>
+
+</html>

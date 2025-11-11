@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classe Social</title>
+</head>
+<body>
+    
+    <h1> Classe Social em Tuvalu </h1>
+
+    Insira a renda mensal familiar <input type="text" id="ipt_renda">
+    <br><br>
+
+    <button onclick="analisarRenda()">Analisar Renda</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    
+    function analisarRenda() {
+        var vr_renda = Number(ipt_renda.value)
+
+        if (vr_renda <= 250) {
+            div_msg.innerHTML = 'Classe E'
+        } else if (vr_renda <= 900) {
+            div_msg.innerHTML = 'Classe D'
+        } else if (vr_renda <= 2500) {
+            div_msg.innerHTML = 'Classe C'
+        } else if (vr_renda <= 9500) {
+            div_msg.innerHTML = 'Classe B'
+        } else if (vr_renda > 9500) {
+            div_msg.innerHTML = 'Classe A'
+        }
+    }
+
+</script>
+
+</html>

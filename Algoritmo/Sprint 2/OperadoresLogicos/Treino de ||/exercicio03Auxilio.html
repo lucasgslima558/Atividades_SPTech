@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxílio</title>
+</head>
+<body>
+    
+    <h1>Auxílio emergencial Covid-19</h1>
+
+    Insira o valor da renda individual do usuário: <input type="text" id="ipt_rendaIndividual">
+    <br><br>
+
+    Insira o valor da renda familiar do usuário: <input type="text" id="ipt_rendaFamiliar">
+    <br><br>
+
+    <button onclick="analisarSituacao()">Terei o benefício?</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    
+    function analisarSituacao() {
+        var vr_rendaIndividual = Number(ipt_rendaIndividual.value)
+        var vr_rendaFamiliar = Number(ipt_rendaFamiliar.value)
+
+        if ((vr_rendaIndividual >= 0 && vr_rendaIndividual <= 2000) || (vr_rendaFamiliar >= 0 && vr_rendaFamiliar <= 3000)) {
+            div_msg.innerHTML = `Você terá direito ao benefício.`
+        } else {
+            div_msg.innerHTML = `Sem direito ao auxílio.`
+        }
+    }
+
+</script>
+</html>

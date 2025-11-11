@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado</title>
+</head>
+<body>
+    
+    <h1> Mercado BOM DOCE </h1>
+
+    Insira a quantidade de chocolates comprados: <input type="text" id="ipt_chocolates">
+    <br>
+
+    <button onclick="compra()">Compra</button>
+    <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function compra() {
+            vr_chocolates = Number(ipt_chocolates.value)
+            vr_total = vr_chocolates * 3.00
+            vr_totalDesconto = vr_chocolates * 2.50
+
+            if (vr_chocolates >= 12) {
+                div_msg.innerHTML = `O valor da sua compra foi de R$${vr_totalDesconto}`
+            } else {
+                div_msg.innerHTML = `O valor da sua compra foi de R$${vr_total} com desconto.`
+            }
+        }
+
+    </script>
+
+</html>

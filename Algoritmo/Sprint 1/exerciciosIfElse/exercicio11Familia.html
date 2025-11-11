@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Família</title>
+</head>
+<body>
+    
+    <h1> Análise de Família </h1>
+
+    Insira a quantidade de filhos que você tem: <input type="text" id="ipt_filhos">
+    <br>
+    
+    <button onclick="analisarFamilia()">Analisar família</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function analisarFamilia() {
+            vr_filhos = Number(ipt_filhos.value)
+
+            div_msg.innerHTML = "<br>"
+
+            if (vr_filhos >= 1) {
+                div_msg.innerHTML += "Não tem TV"
+            }
+            if (vr_filhos >= 2) {
+                div_msg.innerHTML += "<br>Não tem internet"
+            }
+            if (vr_filhos >= 3) {
+                div_msg.innerHTML += "<br>Não tem video game"
+            }
+            if (vr_filhos >= 4) {
+                div_msg.innerHTML += "<br>Não tem Netflix"
+            }
+        }
+
+    </script>
+
+</html>

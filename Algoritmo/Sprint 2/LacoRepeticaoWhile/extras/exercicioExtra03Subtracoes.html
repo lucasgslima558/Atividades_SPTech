@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtrações</title>
+</head>
+
+<body>
+
+    <h1>Divisão por subtrações sucessivas</h1>
+
+    Insira o dividendo: <input type="text" id="ipt_num1">
+    <br><br>
+
+    Insira o divisor: <input type="text" id="ipt_num2">
+    <br><br>
+
+    <button onclick="dividir()">Dividir</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function dividir() {
+        let vr_contador = 0;
+        let vr_num1 = Number(ipt_num1.value);
+        let vr_num2 = Number(ipt_num2.value); 
+
+        while (vr_num1 > vr_num2) {
+            vr_contador++
+            vr_num1 -= vr_num2
+
+            div_msg.innerHTML = `Quociente: ${vr_contador}<br><br> Resto: ${vr_num1}`
+        }
+    }
+
+</script>
+
+</html>

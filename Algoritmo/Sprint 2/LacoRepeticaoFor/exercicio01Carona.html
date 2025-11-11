@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carona</title>
+</head>
+
+<body>
+
+    <h1>Carona Compartilhada</h1>
+
+    Quantas pessoas irão entrar no carro? <input type="text" id="ipt_pessoas"> <br>
+
+    <button onclick="verificarCarona()">#Partiu Carona</button> <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarCarona() {
+        let vr_pessoas = Number(ipt_pessoas.value)
+
+        for (let vr_contadorPessoas = 1; vr_contadorPessoas <= vr_pessoas; vr_contadorPessoas++) {
+            
+            if (vr_contadorPessoas == 1) {
+                div_msg.innerHTML += `<br>Entrou o ${vr_contadorPessoas}º passageiro (que é o(a) motorista)`
+            } else if (vr_contadorPessoas <= 5) {
+                div_msg.innerHTML += `<br>Entrou o ${vr_contadorPessoas}º passageiro`
+            } else {
+                div_msg.innerHTML += `<br>O ${vr_contadorPessoas}º passageiro terá que esperar!`
+            }
+        }
+    }
+
+</script>
+
+</html>

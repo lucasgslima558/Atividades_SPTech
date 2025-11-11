@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra</title>
+</head>
+
+<body>
+
+    <h1>Analisador de Compra</h1>
+
+    Insira a marca da TV: <input type="text" id="ipt_marca">
+    <br><br>
+
+
+    Insira o preço da TV: <input type="text" id="ipt_preco">
+    <br><br>
+
+    <button onclick="analisarCompra()">Analisar compra</button>
+    <br><br>
+
+</body>
+
+<script>
+    
+    function analisarCompra() {
+        var vr_marca = ipt_marca.value
+        var vr_preco = Number(ipt_preco.value)
+
+        if (vr_preco < 800 || vr_preco > 2000) {
+            alert('TV fora da faixa de preço.')
+            if (vr_preco < 800) {
+                alert('Preço baixo demais!')
+            } else {
+                alert('TV cara demais, infelizmente!')
+            }
+        } else if ((vr_preco > 800 && vr_preco < 2000) && (vr_marca == 'Mondial' || vr_marca == 'Britânia')) {
+            alert('Na faixa de preço, porém marca não confiável')
+        } else if ((vr_preco > 800 && vr_preco < 2000) && (vr_marca == 'LG' || vr_marca == 'Samsung')) {
+            alert('Essa TV pode entrar na sua lista!')
+        }
+}
+
+</script>
+
+</html>

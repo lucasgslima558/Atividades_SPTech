@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cansaço</title>
+</head>
+
+<body>
+
+    <h1>Calculadora de Cansaço do Aluno SPTech</h1>
+
+    Insira uma forma de transporte:
+    <select id="forma_transporte">
+        <option value="0">Selecione...</option>
+        <option value="1">Ônibus</option>
+        <option value="2">Metrô</option>
+        <option value="3">Carro</option>
+        <option value="4">Bicicleta</option>
+        <option value="5">Uber</option>
+    </select>
+    <br><br>
+
+    <button onclick="calcularCansaco()">Calcular cansaço</button>
+
+</body>
+
+<script>
+
+    function calcularCansaco() {
+        var transporte_escolhido = Number(forma_transporte.value)
+
+        if (transporte_escolhido == 0) {
+            alert('Favor escolher um tipo de transporte!')
+        } else if (transporte_escolhido == 3 || transporte_escolhido == 5) {
+            alert('Tá tranquilo...')
+        } else if (transporte_escolhido == 2 || transporte_escolhido == 1) {
+            alert('Um pouco cansado')
+        } else if (transporte_escolhido == 4) {
+            alert('Vish...vive cansado.')
+        } else {
+            alert('Vai a pé')
+        }
+    }
+
+</script>
+
+</html>

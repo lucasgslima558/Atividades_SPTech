@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevador</title>
+</head>
+
+    <style>
+
+        #pesoValido{
+            color: green;
+        }
+
+        #pesoInvalido{
+            color: red;
+        }
+
+    </style>
+
+<body>
+    
+    <h1> Controle de peso no elevador (Versão 2) </h1>
+
+    Insira a quantidade de homens no elevador: <input type="text" id="ipt_homem">
+    <br>
+
+    Insira a quantidade de mulheres no elevador: <input type="text" id="ipt_mulher">
+    <br>
+    
+    <button onclick="ligarElevador()">Ligar elevador</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function ligarElevador() {
+            vr_homem = Number(ipt_homem.value) * 90
+            vr_mulher = Number(ipt_mulher.value) * 70
+            vr_peso = vr_homem + vr_mulher
+
+            if (vr_peso <= 500) {
+                div_msg.innerHTML = `<br> <span id='pesoValido'> O Elevador vai se mover, pois está com ${vr_peso}. </span>`
+            }
+            if (vr_peso > 500) {
+                div_msg.innerHTML = `<br> <span id='pesoInvalido'> Alguém precisa descer.
+                                    O Elevador precisa perder ${vr_peso - 500}kg para mover. </span>`
+            }
+        }
+
+    </script>
+
+</html>

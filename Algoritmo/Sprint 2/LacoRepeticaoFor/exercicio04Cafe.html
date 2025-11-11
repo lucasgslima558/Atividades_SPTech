@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café</title>
+</head>
+<body>
+    
+    <h1>Café com Leite na Medida Certa</h1>
+
+    Quantas xícaras de café com leite você já tomou na vida? <input type="text" id="ipt_xicaras"> <br>
+
+    <button onclick="verificarCafe()">Ver a quantidade</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarCafe() {
+        let vr_xicaras = Number(ipt_xicaras.value)
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorXicaras = 1; vr_contadorXicaras <= vr_xicaras; vr_contadorXicaras++) {
+            div_msg.innerHTML += `<img src="img/colherLeite.jpg" alt="" style="width: 100px; height: 100px;"> <img src="img/colherCafe.jpg" alt="" style="width: 100px; height: 100px;"> <img src="img/colherCafe.jpg" alt="" style="width: 100px; height: 100px;"> <br><br>`
+        }
+    }
+
+</script>
+
+</html>

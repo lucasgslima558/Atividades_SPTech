@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENEM</title>
+</head>
+
+<body>
+
+    <h1>Processo seletivo mentes brilhantes</h1>
+
+    Insire a nota do ENEM do aluno: (Valor padrão: 0) <input type="text" id="ipt_notaENEM">
+    <br><br>
+
+    Insira a nota do vestibular interno do aluno: (Valor padrão: 0) <input type="text" id="ipt_notaVestibular">
+    <br><br>
+
+    <button onclick="avaliarNota()">Avaliação</button>
+
+</body>
+
+<script>
+
+    function avaliarNota() {
+        var vr_notaENEM = Number(ipt_notaENEM.value)
+        var vr_notaVestibular = Number(ipt_notaVestibular.value)
+
+        if ((vr_notaENEM < 0 || vr_notaENEM > 1000) || (vr_notaVestibular < 0 || vr_notaVestibular > 1000)) {
+            alert('Valores inseridos incorretamente.')
+        } else {
+            if (vr_notaENEM >= 800 || vr_notaVestibular >= 700) {
+                alert('Parabéns! Você foi aprovado!')
+            } else {
+                alert('Tente denovo semestre que vem!')
+            }
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorias</title>
+</head>
+<body>
+
+    <h1>Consumo de Calorias</h1>
+
+    Insira quantos pães franceses você consume por dia <input type="text" id="ipt_pao">
+    <br><br>
+
+    Insira quantos pacotes de bolhaca recheada você consume por dia <input type="text" id="ipt_bolacha">
+    <br><br>
+
+    Insira quantos copos de achocolatado você consome por dia <input type="text" id="ipt_achocolatado">
+    <br><br>
+
+    <button onclick="verificarCalorias()">Verificar calorias</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    var vr_caloriasPao = 50 
+    var vr_caloriasBolacha = 80 
+    var vr_caloriasAchocolatado = 70
+
+    function verificarCalorias() {
+        var vr_pao = Number(ipt_pao.value)
+        var vr_bolacha = Number(ipt_bolacha.value)
+        var vr_achocolatado = Number(ipt_achocolatado.value)
+        vr_total = (vr_pao * vr_caloriasPao) + (vr_bolacha * vr_caloriasBolacha) + (vr_achocolatado * vr_caloriasAchocolatado)
+
+        if (vr_total < 200) {
+            div_msg.innerHTML = 'Parabéns, vai ficar em forma!'
+        } else if (vr_total <= 400) {
+            div_msg.innerHTML = 'Cuidado, vai ficar menos saudável!' 
+        } else {
+            div_msg.innerHTML = 'Alerta crítico de saúde !!!'
+        }
+    }
+
+
+</script>
+
+</html>

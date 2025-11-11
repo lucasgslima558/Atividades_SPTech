@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umidade</title>
+</head>
+
+<body>
+
+    <h1>Controle de Umidade</h1>
+
+    Insira a umidade atual do ambiente <input type="text" id="ipt_umidade">
+    <br><br>
+
+    <button onclick="analisarUmidade()">Analisar umidade</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisarUmidade() {
+        var vr_umidade = Number(ipt_umidade.value)
+
+        if (vr_umidade < 0) {
+            alert('O valor informado está abaixo de 0%!')
+        } else if (vr_umidade > 100) {
+            alert('O valor informado está acima de 100%!')
+        } else {
+            if (vr_umidade <= 12) {
+                div_msg.innerHTML = 'Estado de Emergencia!'
+            } else if (vr_umidade <= 20) {
+                div_msg.innerHTML = 'Estado de Alerta!'
+            } else if (vr_umidade <= 30) {
+                div_msg.innerHTML = 'Estado de Atenção!'
+            } else {
+                div_msg.innerHTML = 'Nenhum risco.'
+            }
+
+        }
+    }
+
+</script>
+
+</html>

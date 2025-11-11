@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impel Down</title>
+</head>
+
+<body>
+
+    <h1>INVASÃO DE IMPEL DOWN!</h1>
+
+    Digite a quantidade de marinheiros: <input type="text" id="ipt_marinheiro">
+    <br><br>
+
+    Digite a quantidade de carne em reserva: <input type="text" id="ipt_carne">
+    <br><br>
+
+    Quantas vezes você quer que a batalha repita? <input type="text" id="ipt_vezes">
+    <br><br>
+
+    <button onclick="iniciar()">Iniciar batalha</button>
+
+    <div id="div_msg"></div>
+    <div id="div_resultado"></div>
+
+</body>
+
+<script>
+
+    function iniciar() {
+        let vr_contadorVezes = 0
+        let vr_marinheiro = Number(ipt_marinheiro.value)
+        let vr_carne = Number(ipt_carne.value)
+        let vr_vezes = Number(ipt_vezes.value)
+        let vr_vida = 100;
+        
+        // VALIDAÇÕES
+        if(vr_marinheiro <= 0) {
+            alert('Inserir quantidade válida de marinheiros!')
+        }
+
+        if (vr_vezes <= 0) {
+            alert('Inserir quantidade de vezes correta!')
+        }
+
+        // WHILE de contagem de batalhas escolhidas
+        while (vr_contadorVezes < vr_vezes) {
+            let vr_contadorMarinheiro = 0
+            let vr_contadorCarne = 0
+            vr_contadorVezes++
+
+            // WHILE de marinheiros a serem abatidos
+            while (vr_contadorMarinheiro < vr_marinheiro) {
+                // SE vida abaixo de 0 e carne acima de 0, consumir carne
+                if (vr_vida == 0 && vr_carne > 0) {
+                    vr_vida += 100
+                    vr_carne--
+                    vr_contadorCarne++
+                // SENÃO SE consumo de carne não for necessário, prosseguir
+                } else if (vr_vida > 0) {
+                    vr_vida -= 5
+                    vr_contadorMarinheiro++
+                // SENÃO entrar em nenhuma condição, parar acréscimos
+                } else {
+                    break;
+                }
+            }
+
+            // SE vida abaixo ou igual a 0 E carne abaixo ou igual a 0, emitir mensagem de derrota e quebrar código
+            if (vr_vida <= 0 && vr_carne <= 0) {
+                div_msg.innerHTML += `--------------------------------------------------------<br><br>${vr_contadorVezes}º Batalha:<br><br>Quantidade de Marinheiros: ${vr_marinheiro}<br><br>Quantidade de carne: ${vr_carne}<br><br>Resultado: Luffy foi derrotado, comeu ${vr_contadorCarne} carne(s) e derrotou ${vr_contadorMarinheiro} marinheiro(s) antes de perder.<br>`
+                break;
+            // SENÃO, prosseguir com mensagem de vitória
+            } else {
+                div_msg.innerHTML += `--------------------------------------------------------<br><br>${vr_contadorVezes}º Batalha:<br><br>Quantidade de Marinheiros: ${vr_marinheiro}<br><br>Quantidade de carne: ${vr_carne}<br><br>Resultado: Luffy saiu vitorioso, comeu ${vr_contadorCarne} carne(s), derrotou ${vr_contadorMarinheiro} marinheiro(s) e sobrou ${vr_vida} pontos de energia.<br>`
+
+            }
+        }
+    }
+
+</script>
+
+</html>

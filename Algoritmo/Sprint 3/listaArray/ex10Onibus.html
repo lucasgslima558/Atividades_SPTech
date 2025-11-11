@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ônibus</title>
+</head>
+
+<body>
+
+    <h1>Registro de Linhas de Ônibus</h1>
+
+    Insira o nome de uma linha de ônibus: <input type="text" id="ipt_linha"> <br>
+    <button onclick="adicionarLinha()">Gravar Busão</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+    <br>Insira o nome de uma linha que você já pegou: <input type="text" id="ipt_linhaUtilizada"> <br>
+    <button onclick="pesquisarLinha()">Pesquisar</button> <br> <br>
+
+    <div id="div_pesquisa"></div> <div id="div_pesquisa2"></div>
+
+</body>
+
+<script>
+    let vr_linha = ''
+    let ar_listaLinhas = []
+
+    function adicionarLinha() {
+        vr_linha = ipt_linha.value
+
+        div_msg.innerHTML = ''
+
+        if (vr_linha == '' || vr_linha <= 0 || vr_linha > 0) {
+            div_msg.innerHTML = `Insira uma linha coerente. (Exemplo: Lapa, Belém)`
+        } else {
+            ar_listaLinhas.push(vr_linha)
+            for (let vr_contadorLinha = ar_listaLinhas.length - 1; vr_contadorLinha >= 0; vr_contadorLinha--) {
+                div_msg.innerHTML += `${ar_listaLinhas[vr_contadorLinha]}<br>`
+            }
+        }
+
+    }
+
+    function pesquisarLinha() {
+        let vr_linhaUtilizada = ipt_linhaUtilizada.value
+
+        div_pesquisa2.innerHTML = ''
+
+            if (ar_listaLinhas.indexOf(vr_linhaUtilizada) >= 0) {
+                for (let vr_contadorLinhaUtilizada = 0; vr_contadorLinhaUtilizada < ar_listaLinhas.length; vr_contadorLinhaUtilizada++) {
+
+                    div_pesquisa.innerHTML = `Você já pegou essa linha ${vr_contadorLinhaUtilizada} vezes, nessa ordem: `
+
+                    if (ar_listaLinhas[vr_contadorLinhaUtilizada] == vr_linhaUtilizada) {
+                        div_pesquisa2.innerHTML += `${vr_contadorLinhaUtilizada + 1}, `
+                    }
+
+                }
+
+            } else {
+                div_pesquisa.innerHTML = `Linha incoerente.`
+            }
+        }
+
+</script>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hora</title>
+</head>
+<body>
+    
+    <h1>Melhor horário para assistir Netflix</h1>
+
+    Insira o horário do dia em que você costuma acessar a Netflix: <input type="text" id="ipt_horario">
+    <br><br>
+
+    <button onclick="verRecomendacao()">Ver recomendação</button>
+
+</body>
+
+<script>
+    
+    function verRecomendacao() {
+        var vr_horario = Number(ipt_horario.value)
+
+        if (vr_horario >= 19 && vr_horario <= 21) {
+            alert(`Não é recomendável que você assista sua série favorita no horário ${vr_horario}!`)
+        } else {
+            alert(`O horário ${vr_horario} é adequado para assistir sua série favorita!`)
+        }
+    }
+
+</script>
+
+</html>

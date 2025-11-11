@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetor frutas</title>
+</head>
+<body>
+    
+    <h1>Caça às frutas</h1>
+
+    Insira a fruta que você pesquisar <input type="text" id="ipt_frutaInserida">
+
+    <button onclick="pesquisarFruta()">Pesquisar</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function pesquisarFruta() {
+            let ax_fruta = ['Banana', 'Abacaxi', 'Kiwi', 'Uva']
+            let ax_frutaInserida = ipt_frutaInserida.value
+
+            if (ax_fruta.indexOf(ax_frutaInserida) >= 0) {
+                div_msg.innerHTML = `A fruta ${ax_frutaInserida} existe na lista.`
+            } else {
+                div_msg.innerHTML = `Não existe a fruta ${ax_frutaInserida} na lista.`
+            }
+        }
+
+    </script>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metrô</title>
+</head>
+
+<body>
+
+    <h1>Recarga Fidelidade Metrô</h1>
+
+    Insira a quantidade de passagens que você deseja: <input type="text" id="ipt_passagens">
+    <br><br>
+
+    <button onclick="validarCompra()">Comprar</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function validarCompra() {
+        var vr_passagens = Number(ipt_passagens.value)
+        var vr_gasto = vr_passagens * 4.40
+        var vr_total = 0
+
+        if (vr_passagens >= 8 && vr_passagens <= 50) {
+            if (vr_passagens >= 8 && vr_passagens <= 19) {
+                vr_total = vr_gasto - (vr_gasto * 0.03)
+
+                div_msg.innerHTML = `Total a pagar: R$${vr_total.toFixed(2)}`
+
+            } else if (vr_passagens >= 20 && vr_passagens <= 49) {
+                vr_total = vr_gasto - (vr_gasto * 0.05)
+
+                div_msg.innerHTML = `Total a pagar: R$${vr_total.toFixed(2)}`
+
+
+            } else if (vr_passagens == 50) {
+                vr_total = vr_gasto - (vr_gasto * 0.07)
+
+                div_msg.innerHTML = `Total a pagar: R$${vr_total.toFixed(2)}`
+            }
+
+        } else {
+            alert('Quantidade inválida para a Fidelidade!')
+        }
+    }
+
+</script>
+
+</html>

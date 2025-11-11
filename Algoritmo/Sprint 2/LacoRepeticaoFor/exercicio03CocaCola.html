@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola</title>
+</head>
+<body>
+    
+    <h1>Contador de Coca-Colas</h1>
+
+    Quantas Coca-Colas você já bebeu na sua vida? <input type="text" id="ipt_cocas"> <br>
+
+    <button onclick="verificarCoca()">Ver a quantidade</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarCoca() {
+        let vr_cocas = Number(ipt_cocas.value)
+
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorCocas = 1; vr_contadorCocas <= vr_cocas; vr_contadorCocas++) {
+            div_msg.innerHTML += `<br> <img src="img/latinhaCoca.png" alt="" style="width: 100px; height: 100px;">`
+        }
+    }
+
+</script>
+
+</html>

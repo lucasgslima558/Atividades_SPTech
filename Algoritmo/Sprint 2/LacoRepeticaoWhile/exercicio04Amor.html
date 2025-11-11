@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amor</title>
+</head>
+
+<body>
+
+    <h1>Expressar amor!</h1>
+
+    Qual o nome da pessoa que você mais ama nessa vida? <input type="text" id="ipt_nome">
+    <br><br>
+
+    Escolha um número de vezes para exibir a mensagem. <input type="text" id="ipt_vezes">
+    <br><br>
+
+    <button onclick="expressarAmor()">Expressar amor</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contador = 0
+
+    function expressarAmor() {
+        let vr_nome = ipt_nome.value
+        let vr_vezes = Number(ipt_vezes.value)
+
+        while (vr_contador < vr_vezes) {
+            vr_contador++
+            div_msg.innerHTML += `<br>${vr_nome}, eu te amo! Lembre sempre disso!!! Número da frase: ${vr_contador}`
+        }
+
+    }
+
+</script>
+
+</html>

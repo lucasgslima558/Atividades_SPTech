@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas</title>
+</head>
+
+<body>
+
+    <h1>Juliane Joada e Suas Frutas Preferidas</h1>
+
+    Insira o nome da fruta que chegou na mesa: <input type="text" id="ipt_fruta">
+    <br><br>
+
+    <button onclick="validarRefeicao()">Vai comer?</button>
+
+</body>
+
+<script>
+
+    function validarRefeicao() {
+        var vr_fruta = ipt_fruta.value
+
+        if (vr_fruta == '') {
+            alert('Insira os valores corretamente!')
+        } else {
+            if ((vr_fruta == 'Uva' || vr_fruta == 'uva') || (vr_fruta == 'Abacaxi' || vr_fruta == 'abacaxi')) {
+                alert(`Sim, vai comer ${vr_fruta}`)
+            } else {
+                alert(`A fruta ${vr_fruta} ela não come`)
+            }
+        }
+    }
+
+</script>
+
+</html>

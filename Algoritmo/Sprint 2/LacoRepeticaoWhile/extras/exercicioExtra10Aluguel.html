@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oruo Odier</title>
+</head>
+
+<body>
+
+    <h1>Alugueis pagos com pedras de ouro</h1>
+
+    Quanto dinheiro você tem no banco? <input type="text" id="ipt_valorBanco">
+    <br><br>
+
+    Quantas pedras de ouro você tem? <input type="text" id="ipt_ouro">
+    <br><br>
+
+    Qual o valor do aluguel? <input type="text" id="ipt_aluguel">
+    <br><br>
+
+    Quantos meses você quer viver? <input type="text" id="ipt_meses">
+    <br><br>
+
+    <button onclick="calcularPotencial()">Calcular Potencial</button>
+
+    <div id="div_msg"></div>
+    <div id="div_fim"></div>
+
+</body>
+
+<script>
+
+    function calcularPotencial() {
+        let vr_contador = 0
+        let vr_valorBanco = Number(ipt_valorBanco.value)
+        let vr_ouro = Number(ipt_ouro.value)
+        let vr_aluguel = Number(ipt_aluguel.value)
+        let vr_meses = Number(ipt_meses.value)
+        let vr_valorFin = 0
+
+        while (vr_contador < vr_meses) {
+            vr_contador++
+
+            if (vr_valorBanco < vr_aluguel && vr_ouro > 0) {
+                vr_valorBanco += 10000
+                vr_ouro--
+            } else {
+                vr_valorFin = vr_valorBanco - vr_aluguel
+                vr_valorBanco = vr_valorFin
+            }
+
+            div_msg.innerHTML += `<br>Mês ${vr_contador} - Saldo inicial do banco = ${vr_valorBanco.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })} - Saldo de Pedras = ${vr_ouro} - Saldo final do banco = ${vr_valorFin.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+
+            if (vr_contador == vr_meses && vr_valorBanco > vr_aluguel) {
+                div_fim.innerHTML = `Foram pagos ${vr_contador} meses de aluguel e você ficou com ${vr_valorBanco.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })} no banco e ${vr_ouro} pedras de ouro.`
+            } else {
+                div_fim.innerHTML = `Após ${vr_contador} meses de aluguel, você faliu!`
+            }
+        }
+    }
+
+</script>
+
+</html>

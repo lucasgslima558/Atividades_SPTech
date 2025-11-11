@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças</title>
+</head>
+
+    <style>
+
+        #saldoZerado{
+            color: black;
+        }   
+
+        #saldoNegativo{
+            color: red;
+        }
+
+        #saldoPositivo{
+            color: blue;
+        }
+
+    </style>
+
+<body>
+    
+    <h1> Verificação das Finanças </h1>
+
+    Insira o saldo presente no seu banco: <input type="text" id="ipt_saldo">
+
+    <button onclick="verificarFinancas()">Verificar Finanças</button>
+
+    <div id="div_msg">  </div>
+
+</body>
+
+    <script>
+
+        function verificarFinancas() {
+            vr_saldo = Number(ipt_saldo.value)
+
+            if (vr_saldo == 0) {
+                div_msg.innerHTML = `<b> <span id='saldoZerado'> Conta zerada! </span> </b>`
+            }
+            if (vr_saldo < 0) {
+                div_msg.innerHTML = "<b> <span id='saldoNegativo'> Está devendo! </span> </b>"
+            }
+            if (vr_saldo > 0) {
+                div_msg.innerHTML = "<b> <span id='saldoPositivo'> Saldo positivo! :) </span> </b>"
+            }
+        }   
+
+    </script>
+
+</html>

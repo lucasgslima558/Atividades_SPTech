@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+</head>
+<body>
+    
+    <h1>Contador de Caracteres</h1>
+
+    Por favor insira uma frase: <input type="text" id="ipt_frase">
+    <br>
+
+    <button onclick="analisarFrase()">Analisar Frase</button>
+    <br>
+
+    <div id="div_msg"></div>
+</body>
+
+<script>
+
+    function analisarFrase() {
+        var vr_frase = ipt_frase.value
+        var vr_tamanho = vr_frase.length 
+
+        div_msg.innerHTML = `<br> Tamanho da frase: ${vr_tamanho}`
+
+        if (vr_tamanho < 10) {
+            div_msg.innerHTML += '<br><span style="color: red;">Frase curta!</span>'
+        } else {
+            div_msg.innerHTML += '<br><span style="color: blue;">Frase longa!</span>';
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festa</title>
+</head>
+<body>
+    
+    <h1>Permissão para festa</h1>
+
+    Insira a idade do usuário: <input type="text" id="ipt_idade">
+
+    <button onclick="festa()"> Ir pra festa </button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function festa() {
+        vr_idade = Number(ipt_idade.value)
+
+        div_msg.innerHTML = ''
+
+        if (vr_idade < 18) {
+            div_msg.innerHTML += '<br>Pedir permissão pro responsável'
+        }
+
+        div_msg.innerHTML += '#<br>partiuFesta'
+    }
+
+</script>
+
+</html>

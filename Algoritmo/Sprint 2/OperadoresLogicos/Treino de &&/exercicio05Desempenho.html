@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desempenho</title>
+</head>
+<body>
+    
+    <h1>Desempenho Escolar</h1>
+
+    Insira a nota do aluno: <input type="text" id="ipt_nota">
+    <br><br>
+
+    <button onclick="avaliarAluno()">Avaliar aluno</button>
+
+</body>
+
+<script>
+    
+    function avaliarAluno() {
+        var vr_nota = Number(ipt_nota.value)
+
+        if (vr_nota < 6) {
+            alert('Aluno não aprovado.')
+        } else if (vr_nota >= 6 && vr_nota < 8.5) {
+            alert('Aluno comum e aprovado.')
+        } else if (vr_nota >= 8.5 && vr_nota <= 10) {
+            alert('Aluno exemplar!')
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musculação</title>
+</head>
+
+<body>
+
+    <h1>Treino de Musculação</h1>
+
+    Quantos em quantos dias você pratica musculação? <input type="text" id="ipt_diasAcademia">
+
+    <button onclick="verificarRotina()">Exibir rotina mensal</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contador = 0
+
+    function verificarRotina() {
+        let vr_diasAcademia = Number(ipt_diasAcademia.value)
+
+        while (vr_contador < 30) {
+            vr_contador++
+
+            if ((vr_contador - 1) % vr_diasAcademia == 0) {
+                div_msg.innerHTML += `<br>Dia ${vr_contador} - Musculação`
+            } else {
+                div_msg.innerHTML += `<br>Dia ${vr_contador} - Comer, descansar, etc`
+            }
+        }
+    }
+
+</script>
+
+</html>

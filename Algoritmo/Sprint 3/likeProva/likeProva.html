@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Sabor</title>
+</head>
+
+<body>
+
+    <h1>Doce Sabor</h1>
+    Nome do bolo produzido: <input type="text" id="ipt_nomeBolo">
+    <br> <br>
+
+    Quantidade total de bolos produzidos no dia: <input type="number" id="ipt_totalBolos">
+    <br> <br>
+
+    Quantidade de bolos com defeito (não poderão ser vendidos): <input type="number" id="ipt_defeitoBolos">
+    <br> <br>
+
+    Peso total da farinha utilizada (em Kg): <input type="number" id="ipt_totalFarinha">
+    <br> <br>
+
+    Tempo total gasto na produção (em minutos): <input type="number" id="ipt_tempoTotal">
+    <br> <br>
+
+    <button onclick="analisar()">Analisar Produção</button>
+    <br>
+
+    <div id="div_erro"></div>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisar() {
+        let vr_nomeBolo = ipt_nomeBolo.value
+        let vr_boloTotal = Number(ipt_totalBolos.value)
+        let vr_boloDefeitos = Number(ipt_defeitoBolos.value)
+        let vr_farinhaTotal = Number(ipt_totalFarinha.value)
+        let vr_tempoTotal = Number(ipt_tempoTotal.value)
+        let vr_diasEficiencia = 0
+
+        let vr_boloValidos = 0
+        let vr_eficiencia = 0
+        let vr_eficienciaExtra = 0
+        let vr_farinhaMedia = 0
+        let vr_farinhaDesperdicada = 0
+        let vr_tempoMedio = 0
+        let vr_contadorEficiencia = 0
+
+        div_erro.innerHTML = ''
+        div_msg.innerHTML = ''
+
+        if (vr_nomeBolo == '' || vr_boloTotal < 5 || vr_boloDefeitos > vr_boloTotal || vr_farinhaTotal <= 0 || vr_tempoTotal < 15) {
+            if (vr_nomeBolo == '') {
+                div_erro.innerHTML += `<br>O nome do bolo deve estar preenchido.`
+            } if (vr_boloTotal < 5) {
+                div_erro.innerHTML += `<br>A quantidade total de bolos produzidos deve ser no mínimo 5.`
+            } if (vr_boloDefeitos > vr_boloTotal) {
+                div_erro.innerHTML += `<br>A quantidade máxima de bolos defeituosos deve ser igual ou menor ao total produzido.`
+            } if (vr_farinhaTotal <= 0) {
+                div_erro.innerHTML += `<br>O peso da farinha deve ser maior que 0.`
+            } if (vr_tempoTotal < 15) {
+                div_erro.innerHTML += `<br>O tempo total gasto na produção deve ser maior que 15 minutos.`
+            }
+        } else {
+            vr_boloValidos = vr_boloTotal - vr_boloDefeitos
+            vr_eficiencia = (vr_boloValidos / vr_boloTotal) * 100
+            vr_farinhaMedia = vr_farinhaTotal / vr_boloTotal
+            vr_farinhaDesperdicada = vr_farinhaMedia * vr_boloDefeitos
+            vr_tempoMedio = vr_tempoTotal / vr_boloTotal
+
+            div_msg.innerHTML = `<br>ANÁLISE DA PRODUÇÃO<br>Bolo: ${vr_nomeBolo}<br>Produzidos: ${vr_boloTotal} | Defeituosos: ${vr_boloDefeitos}<br>Bolos Válidos: ${vr_boloValidos} | Eficiência: ${vr_eficiencia.toFixed(2)}%<br>Farinha Total: ${vr_farinhaTotal.toFixed(2)} Kg | Média de Farinha por Bolo: ${vr_farinhaMedia.toFixed(2)} Kg<br>Total de Farinha Desperdiçada: ${vr_farinhaDesperdicada.toFixed(2)} Kg<br>Tempo Total: ${vr_tempoTotal.toFixed(2)} min | Tempo médio por Bolo: ${vr_tempoMedio.toFixed(2)} min`
+
+            if (vr_eficiencia < 75) {
+                div_msg.innerHTML += `<br><br>Produção abaixo do ideal - necessário revisar o processo de preparo.`
+            } else if (vr_eficiencia >= 75 && vr_eficiencia <= 90) {
+                div_msg.innerHTML += `<br><br>Produção boa - rendimento dentro do esperado.`
+            } else {
+                div_msg.innerHTML += `<br><br>Produção excelente - ótimo desempenho da equipe.`
+                if (vr_farinhaMedia < 0.8 && vr_tempoMedio < 20) {
+                    div_msg.innerHTML += `<br>Processo otimizado - excelente aproveitamento de tempo e ingredientes.`
+                }
+            }
+
+            vr_diasEficiencia = prompt('Quantidade de dias que você deseja projetar a eficiência da sua equipe.')
+
+            while (vr_diasEficiencia <= 0) {
+                vr_diasEficiencia = prompt('Projeção inválida! A quantidade de dias deve ser maior que 0!')
+            }
+
+            if (vr_diasEficiencia > 0) {
+                div_msg.innerHTML += `<br>PROJEÇÃO DE EFICIÊNCIA: ${vr_diasEficiencia}`
+                while (vr_contadorEficiencia < vr_diasEficiencia) {
+                    vr_contadorEficiencia++
+                    vr_eficienciaExtra = 2
+
+                    if (vr_eficiencia + vr_eficienciaExtra >= 100) {
+                        vr_eficiencia = 100
+                    } else if (vr_contadorEficiencia % 3 == 0) {
+                        vr_eficienciaExtra = 2.5
+                        vr_eficiencia += vr_eficienciaExtra
+                    } else {
+                        vr_eficiencia += vr_eficienciaExtra
+                    }
+
+                    div_msg.innerHTML += `<br>Dia ${vr_contadorEficiencia} - Eficiência estimada: ${vr_eficiencia.toFixed(2)}%`
+                }
+            }
+        }
+    }
+
+</script>
+
+</html>

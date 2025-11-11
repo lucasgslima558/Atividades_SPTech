@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peso Infantil</title>
+</head>
+
+<body>
+
+    <h1>Avaliação de Peso Infantil</h1>
+
+    Insira o peso da sua criança <input type="text" id="ipt_pesoInfantil">
+    <br><br>
+
+    <button onclick="analisarPesoInfantil()">Analisar peso infantil</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisarPesoInfantil() {
+        var vr_pesoInfantil = Number(ipt_pesoInfantil.value)
+
+        if (vr_pesoInfantil <= 13.5) {
+            div_msg.innerHTML = 'Abaixo do peso'
+        } else if (vr_pesoInfantil >= 21.2) {
+            div_msg.innerHTML = 'Acima do peso'
+        } else if (vr_pesoInfantil == 18.3) {
+            div_msg.innerHTML = 'Peso perfeito'
+        } else {
+            div_msg.innerHTML = 'Peso na média'
+        }
+    }
+
+</script>
+
+</html>

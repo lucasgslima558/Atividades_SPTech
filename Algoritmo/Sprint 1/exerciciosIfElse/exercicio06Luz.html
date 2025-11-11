@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta de Luz</title>
+</head>
+<body>
+    
+    <h1>Conta de Luz</h1>
+
+    Insira a quantidade de KWh consumida no mês: <input type="text" id="ipt_consumo">
+
+    <button onclick="consumo()">Calcular conta de luz</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function consumo() {
+    
+        vx_valor = 0.85
+        vx_consumo = Number(ipt_consumo.value)
+        vx_gasto = vx_valor * vx_consumo
+        vx_desconto = vx_gasto * 0.10
+
+        if (vx_consumo < 100) {
+            vx_gasto = vx_gasto - vx_desconto
+        }
+
+        alert(`Valor da conta a ser paga: ${vx_gasto.toFixed(1)}`)
+
+    }
+
+</script>
+
+</html>

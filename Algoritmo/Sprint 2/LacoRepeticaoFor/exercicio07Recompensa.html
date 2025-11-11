@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bônus</title>
+</head>
+
+<body>
+
+    <h1>Bônus Bancário Inteligente</h1>
+
+    Quantos depósitos você fez no banco? <input type="text" id="ipt_depositos"> <br>
+
+    Quanto quer depositar por vez? <input type="text" id="ipt_valor"> <br>
+
+    <button onclick="verificarDeposito()">Acompanhar grana</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function verificarDeposito() {
+        let vr_depositos = Number(ipt_depositos.value)
+        let vr_valor = Number(ipt_valor.value)
+        let vr_depositoTotal = 0
+
+        div_msg.innerHTML = ''
+
+        for (let vr_contadorDeposito = 1; vr_contadorDeposito <= vr_depositos; vr_contadorDeposito++) {
+            vr_depositoTotal += vr_valor
+
+            if (vr_contadorDeposito % 3 == 0) {
+                vr_depositoTotal += (vr_depositoTotal / 100)
+                div_msg.innerHTML += `<br>${vr_contadorDeposito}º Mês: ${vr_depositoTotal.toLocaleString('pt-BR', {style: "currency", currency: 'BRL'})} <img src="img/estrela.png" alt="" style="width: 12px; height: 12px;">`
+            } else {
+                div_msg.innerHTML += `<br>${vr_contadorDeposito}º Mês: ${vr_depositoTotal.toLocaleString('pt-BR', {style: "currency", currency: 'BRL'})}`
+            }
+        }
+
+        div_msg.innerHTML += `<br><br>Total guardado: ${vr_depositoTotal.toLocaleString('pt-BR', {style: "currency", currency: 'BRL'})}`
+    }
+
+</script>
+
+</html>

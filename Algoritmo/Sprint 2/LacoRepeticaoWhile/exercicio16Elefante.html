@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elefante</title>
+</head>
+
+<body>
+
+    <h1>Um elefante, incomoda muita gente...</h1>
+
+    Insira uma quantidade de elefantes! <input type="text" id="ipt_elefantes">
+
+    <button onclick="verificarElefantes()">Atazanar a médium</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contadorFrase = 1
+
+    function verificarElefantes() {
+        let vr_elefantes = Number(ipt_elefantes.value)
+
+        while (vr_contadorFrase < vr_elefantes) {
+            let vr_contadorElefante = 1
+            vr_contadorFrase++
+            
+            div_msg.innerHTML += `<br>1 elefante <b>incomoda</b> muita gente!`
+            div_msg.innerHTML += `<br>${vr_contadorFrase} elefantes, `
+
+            while (vr_contadorElefante <= vr_contadorFrase) {
+                vr_contadorElefante++
+                div_msg.innerHTML += `<b>incomodam, </b>`
+            }
+            div_msg.innerHTML += `muito mais!<br>`
+        }
+    }
+
+</script>
+
+</html>

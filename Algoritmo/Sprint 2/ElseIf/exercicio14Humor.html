@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humor</title>
+</head>
+<body>
+
+    <h1>Representação do Humor</h1>
+    
+    Insira o seu humor de hoje! (Opções: Feliz, Triste, Bravo, Surpreso e Cansado) <input type="text" id="ipt_humor">
+    <br><br>
+
+    <button onclick="mostrarHumor()">Mostrar Humor</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function mostrarHumor() {
+        vr_humor = ipt_humor.value
+
+        if (vr_humor == 'Feliz') {
+            div_msg.innerHTML = `<img src="img/feliz.png" alt="">`
+        } else if (vr_humor == 'Triste') {
+            div_msg.innerHTML = `<img src="img/triste.png" alt="">`
+        } else if (vr_humor == 'Bravo') {
+            div_msg.innerHTML = `<img src="img/bravo.png" alt="">`
+        } else if (vr_humor == 'Surpreso') {
+            div_msg.innerHTML = `<img src="img/surpreso.png" alt="">`
+        } else if (vr_humor == 'Cansado') {
+            div_msg.innerHTML = `<img src="img/cansado.png" alt="">`
+        } else {
+            div_msg.innerHTML = 'Você é apático?'
+        }
+    }
+
+</script>
+
+</html>

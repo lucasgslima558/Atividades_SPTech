@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papagaio</title>
+</head>
+
+<body>
+
+    <h1>Papagaio Repetitivo</h1>
+
+    Insira um número: <input type="text" id="ipt_numero">
+    <br><br>
+
+    Insira uma palavra: <input type="text" id="ipt_palavra">
+    <br><br>
+
+    <button onclick="papagaio()">Papagaio Repetitivo</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contador = 0
+
+    function papagaio() {
+        let vr_numero = Number(ipt_numero.value)
+        let vr_palavra = ipt_palavra.value
+        vr_frase = ''
+
+        while (vr_contador < vr_numero) {
+            vr_contador++
+            vr_frase += vr_palavra + ' ' 
+            div_msg.innerHTML += `<br>${vr_contador}. ${vr_frase}`
+        }
+    }
+
+</script>
+
+</html>

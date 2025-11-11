@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagem</title>
+</head>
+<body>
+
+    <h1>Imagem do Pokémon Selecionado</h1>
+
+    Insira o Pokémon inicial que você vai escolher (Bulbasaur, Charmander ou Squirtle) <input type="text" id="ipt_pokemon">
+    <br><br>
+    
+    <button onclick="escolherPokemon()">Escolher Pokémon</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function escolherPokemon() {
+        vr_pokemon = ipt_pokemon.value
+
+        if (vr_pokemon == 'Bulbasaur') {
+            div_msg.innerHTML = `<img src="img/bulbasauro.png" alt="">`
+        } else if (vr_pokemon == 'Charmander') {
+            div_msg.innerHTML = `<img src="img/charmander.png" alt="">`
+        } else if (vr_pokemon == 'Squirtle') {
+            div_msg.innerHTML = `<img src="img/squirtle.png" alt="">`
+        } else {
+            div_msg.innerHTML = 'Colabora com o código!'
+        }
+    }
+
+</script>
+
+</html>

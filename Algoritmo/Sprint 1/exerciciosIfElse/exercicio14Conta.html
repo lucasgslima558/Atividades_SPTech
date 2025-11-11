@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta Corrente</title>
+</head>
+
+    <style>
+
+        #saldoMenor{
+            color: red;
+        }
+
+        #saldoMaior{
+            color: blue;
+        }
+
+    </style>
+
+<body>
+    
+    <h1> Análise da Conta Corrente </h1>
+
+    Insira o saldo da conta: <input type="text" id="ipt_saldo">
+    <br>
+
+    Insira o valor da retirada: <input type="text" id="ipt_debito">
+
+    <button onclick="analisarConta()">Analisar conta</button>
+    <br>
+
+    <div id="div_msg">  </div>
+
+</body>
+
+    <script>
+
+        function analisarConta() {
+            vr_saldo = Number(ipt_saldo.value)
+            vr_debito = Number(ipt_debito.value)
+
+            vr_retirada = vr_saldo - vr_debito
+
+            div_msg.innerHTML = `<br>O saldo atual da conta corrente é ${vr_retirada}`
+
+            if (vr_retirada < 0) {
+                div_msg.innerHTML = `<br> <b> <span id='saldoMenor'> O saldo atual da conta corrente é ${vr_retirada} </span> </b>`
+            }
+            if (vr_retirada > 0) {
+                div_msg.innerHTML = `<br> <i> <span id='saldoMaior'> O saldo atual da conta corrente é ${vr_retirada} </span> <i/>`
+            }
+        }
+
+    </script>
+
+</html>

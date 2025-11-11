@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frase</title>
+</head>
+
+<body>
+
+    <h1>Frase Repetitiva</h1>
+
+    <button onclick="executar()">Diga algo sobre a matéria de Algoritmos</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_frase = 0
+
+    function executar() {
+        while (vr_frase < 7) {
+            vr_frase++
+            div_msg.innerHTML += `<br>${vr_frase}. Boa tarde!`
+        }
+    }
+
+</script>
+
+</html>

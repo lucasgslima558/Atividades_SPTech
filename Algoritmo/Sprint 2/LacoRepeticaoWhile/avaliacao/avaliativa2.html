@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doceria</title>
+</head>
+
+<body>
+
+    <h1>Doceria Gourmet</h1>
+
+    Insira a quantidade de Macarons desejados: <input type="text" id="ipt_macaron">
+    <br>
+    Insira o preço por unidade de Macarons: <input type="text" id="ipt_precoMacaron">
+    <br><br>
+
+    Insira a quantidade de Brigadeiros desejados: <input type="text" id="ipt_brigadeiro">
+    <br>
+    Insira o preço por unidade de Macarons: <input type="text" id="ipt_precoBrigadeiro">
+    <br><br>
+
+    Insira a quantidade de Cupcakes desejados: <input type="text" id="ipt_cupcake">
+    <br>
+    Insira o preço por unidade de Macarons: <input type="text" id="ipt_precoCupcake">
+    <br><br>
+
+    Insira a quantidade de Cheesecakes desejados: <input type="text" id="ipt_cheesecake">
+    <br>
+    Insira o preço por unidade de Macarons: <input type="text" id="ipt_precoCheesecake">
+    <br><br>
+
+    <button onclick="verificarVendas()">Verificar vendas</button>
+    <br><br>
+
+    <div id="div_msg"></div>
+    <div id="div_resultado"></div>
+
+</body>
+
+<script>
+
+    function verificarVendas() {
+        // Criação de variáveis de contador
+        let vr_contadorVenda = 0
+        let vr_contadorMacaron = 0
+        let vr_contadorBrigadeiro = 0
+        let vr_contadorCupcake = 0
+        let vr_contadorCheesecake = 0
+
+        // Criação de variáveis para doces e seus valores
+        let vr_macaron = Number(ipt_macaron.value)
+        let vr_precoMacaron = Number(ipt_precoMacaron.value)
+        let vr_gastoMacaron = 0
+
+        let vr_brigadeiro = Number(ipt_brigadeiro.value)
+        let vr_precoBrigadeiro = Number(ipt_precoBrigadeiro.value)
+        let vr_gastoBrigadeiro = 0
+
+        let vr_cupcake = Number(ipt_cupcake.value)
+        let vr_precoCupcake = Number(ipt_precoCupcake.value)
+        let vr_gastoCupcake = 0
+
+        let vr_cheesecake = Number(ipt_cheesecake.value)
+        let vr_precoCheesecake = Number(ipt_precoCheesecake.value)
+        let vr_gastoCheesecake = 0
+
+        let vr_gastoTotal = 0
+
+        if (vr_macaron >= 0 && vr_brigadeiro >= 0 && vr_cupcake >= 0 && vr_cheesecake >= 0) {
+
+            div_msg.innerHTML = ''
+
+            while (vr_contadorMacaron < vr_macaron) {
+                vr_contadorVenda++
+                vr_contadorMacaron++
+                vr_gastoMacaron += vr_precoMacaron
+
+                div_msg.innerHTML += `<br><br>VENDA Nº${vr_contadorVenda} - <img src="img/macaron.jpg" alt="" style="width: 100px; height: 100px;"> - ${vr_precoMacaron.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+            }
+            while (vr_contadorBrigadeiro < vr_brigadeiro) {
+                vr_contadorVenda++
+                vr_contadorBrigadeiro++
+                vr_gastoBrigadeiro += vr_precoBrigadeiro
+
+                div_msg.innerHTML += `<br><br>VENDA Nº${vr_contadorVenda} - <img src="img/brigadeiro.jpg" alt="" style="width: 100px; height: 100px;"> - ${vr_precoBrigadeiro.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+            }
+            while (vr_contadorCupcake < vr_cupcake) {
+                vr_contadorVenda++
+                vr_contadorCupcake++
+                vr_gastoCupcake += vr_precoCupcake
+
+                div_msg.innerHTML += `<br><br>VENDA Nº${vr_contadorVenda} - <img src="img/cupcake.webp" alt="" style="width: 100px; height: 100px;"> - ${vr_precoCupcake.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+            }
+            while (vr_contadorCheesecake < vr_cheesecake) {
+                vr_contadorVenda++
+                vr_contadorCheesecake++
+                vr_gastoCheesecake += vr_precoCheesecake
+
+                div_msg.innerHTML += `<br><br>VENDA Nº${vr_contadorVenda} - <img src="img/cheesecake.jpg" alt="" style="width: 100px; height: 100px;"> - ${vr_precoCheesecake.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+            }
+
+
+            vr_gastoTotal = vr_gastoMacaron + vr_gastoBrigadeiro + vr_gastoCupcake + vr_gastoCheesecake
+            div_resultado.innerHTML = `<br>Com a quantidade de ${vr_macaron} Macarons, ${vr_brigadeiro} Brigadeiros, ${vr_cupcake} Cupcakes e ${vr_cheesecake} Cheesecakes, a venda totalizará ${vr_gastoTotal.toLocaleString('pt-BR', { style: "currency", currency: 'BRL' })}`
+
+        } else {
+            if (vr_macaron < 0) {
+                alert('Erro de validação: A quantidade de macarons está inválida. (Não pode ser um valor negativo!)')
+            } if (vr_brigadeiro < 0) {
+                alert('Erro de validação: A quantidade de brigadeiros está inválida. (Não pode ser um valor negativo!)')
+            } if (vr_cupcake < 0) {
+                alert('Erro de validação: A quantidade de cupcakes está inválida. (Não pode ser um valor negativo!)')
+            } if (vr_cheesecake < 0) {
+                alert('Erro de validação: A quantidade de cheesecakes está inválida. (Não pode ser um valor negativo!)')
+            }
+        }
+    }
+
+</script>
+
+</html>

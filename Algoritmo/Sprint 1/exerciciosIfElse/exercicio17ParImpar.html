@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Par ou Impar</title>
+</head>
+
+    <style>
+
+        #numeroPar{
+            color: red;
+            background-color: yellow;
+        }
+
+        #numeroImpar{
+            color: blue;
+            font-weight: bold; /* descoberta legal */
+        }
+
+    </style>
+
+<body>
+    
+    <h1> Par ou Impar </h1>
+
+    Insira um número: <input type="text" id="ipt_numero">
+
+    <button onclick="analisar()">Analisar</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+    <script>
+
+        function analisar() {
+            vr_numero = Number(ipt_numero.value)
+
+            if (vr_numero % 2 == 0) {
+                div_msg.innerHTML = "Esse número é PAR"
+            } else {
+                div_msg.innerHTML = "Esse número é IMPAR"
+            }
+
+            /* ou if (vr_numero % 2 !== 0 para impar) */
+        }
+
+    </script>
+
+</html>

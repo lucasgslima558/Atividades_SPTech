@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisiblidade</title>
+</head>
+
+<body>
+
+    <h1>Divisibilidade</h1>
+
+    Insira um intervalo crescente (primeiro número: inicial, segundo número: final)
+    <input type="text" id="ipt_intervaloInicial">
+    <input type="text" id="ipt_intervaloFinal">
+    <br><br>
+
+    Insira um número <input type="text" id="ipt_numero">
+    <br><br>
+
+    <button onclick="dividir()">Dividir</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_contador = 0
+
+    function dividir() {
+        let vr_intervaloInicial = Number(ipt_intervaloInicial.value)
+        let vr_intervaloFinal = Number(ipt_intervaloFinal.value)
+        vr_contador = vr_intervaloInicial
+        let vr_numero = Number(ipt_numero.value)
+
+        if (vr_numero < 3 && vr_numero > 13) {
+            alert('Validação obstruida.')
+        } else {
+            while (vr_numero % vr_contador != 0) {
+                vr_contador++
+                div_msg.innerHTML += `<br>${vr_contador}. Número não divisível: ${vr_contador}`
+            }
+        }
+
+    }
+
+</script>
+
+</html>

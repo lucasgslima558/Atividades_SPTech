@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palavras</title>
+</head>
+<body>
+    
+    <h1>Detector de Palavras</h1>
+
+    Por favor, insira uma frase: <input type="text" id="ipt_frase">
+    <br>
+
+    <button onclick="analisarFrase()">Analisar Frase</button>
+    <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function analisarFrase() {
+        vr_frase = ipt_frase.value
+        vr_palavras = (vr_frase.includes('teste') || vr_frase.includes('abc') || vr_frase.includes('spam'))
+
+        if (vr_palavras == true) {
+            div_msg.innerHTML = `<span style="color: red;">Frase inválida</span>`
+        } else {
+            div_msg.innerHTML = `<span style="color: green;">Frase válida!</span>`
+        }
+    }
+
+</script>
+
+</html>

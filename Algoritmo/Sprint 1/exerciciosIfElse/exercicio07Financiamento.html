@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financiamento</title>
+</head>
+
+    <style>
+
+        #valorCalc{
+        color: red;
+        }
+
+    </style>
+
+<body>
+    
+    <h1>Financiamento de Casa Própria</h1>
+
+    Insira o valor da renda familiar: <input type="text" id="ipt_renda">
+    <br>
+
+    Insira o valor da prestação: <input type="text" id="ipt_prestacao">
+
+    <button onclick="verificar()">Verificar financiamento</button>
+
+    <div id="div_msg">
+
+        
+
+    </div>
+
+</body>
+
+    <script>
+
+        function verificar() {
+            vr_renda = Number(ipt_renda.value)
+            vr_prestacao = Number(ipt_prestacao.value)
+
+            vr_financiamento = (vr_prestacao / vr_renda) * 100
+
+            div_msg.innerHTML = `<br>A prestação corresponde a ${vr_financiamento}% da renda familiar.`
+
+            if(vr_financiamento > 30){
+                div_msg.innerHTML += `<span id="valorCalc"> <b> <br>Será necessário complementar a renda familiar. </b> </span>`
+            }
+        }
+
+    </script>
+
+</html>

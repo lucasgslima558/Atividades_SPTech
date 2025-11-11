@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocidade</title>
+</head>
+<body>
+    
+    <h1>Limite de Velocidade</h1>
+
+    Insira a velocidade que estava dirigindo <input type="text" id="ipt_velocidade">
+    <br><br>
+
+    Insira o limite da velocidade <input type="text" id="ipt_limite">
+    <br><br>
+
+    <button onclick="analisarLimite()">Analisar Limite</button>
+    <br><br>
+
+    <div id="div_msg">
+
+    </div>
+
+</body>
+
+<script>
+    
+    function analisarLimite() {
+        var vr_velocidade = Number(ipt_velocidade.value)
+        var vr_limite = Number(ipt_limite.value)
+        vr_porcentagemLimite = ((vr_velocidade - vr_limite) / vr_velocidade) * 100
+
+        if (vr_velocidade <= vr_limite) {
+            div_msg.innerHTML = `Velocidade dentro do limite. Boa direção!`
+        } else if (vr_porcentagemLimite < 20) {
+            div_msg.innerHTML = `Atenção! Excedendo o limite permitido.`
+        } else {
+            div_msg.innerHTML = `Multa grave! Velocidade muito acima do permitido.`
+        }
+    }
+
+
+</script>
+
+</html>

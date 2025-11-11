@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagem</title>
+</head>
+<body>
+    
+    <h1>Diário de Viagens</h1>
+
+    Insira o destino de viagem: <input type="text" id="ipt_viagem"> <br>
+    <button onclick="adicionarViagem()">Adicionar</button> <br> <br> <br>
+
+    <button onclick="primeiraViagem()">Primeira Viagem</button> <br> <br>
+
+    <button onclick="terceiraViagem()">Terceira Viagem</button> <br> <br>
+
+    <button onclick="ultimaViagem()">Última Viagem</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    let vr_viagem = ''
+    let ar_listaViagens = []
+
+    function adicionarViagem() {
+        vr_viagem = ipt_viagem.value
+        ar_listaViagens.push(vr_viagem)
+
+        console.log(ar_listaViagens)
+    }
+
+    function primeiraViagem() {
+        if (ar_listaViagens.indexOf(vr_viagem) >= 0) {
+            div_msg.innerHTML += `<br>${ar_listaViagens[0]}`
+        } else {
+            div_msg.innerHTML += `<br>Ainda não viajou.`
+        }
+    }
+
+    function terceiraViagem() {
+        if (ar_listaViagens.indexOf(vr_viagem) >= 2) {
+            div_msg.innerHTML += `<br>${ar_listaViagens[2]}`
+        } else {
+            div_msg.innerHTML += `<br>Ainda não fez a terceira viagem`
+        }
+    }
+
+    function ultimaViagem() {
+        if (ar_listaViagens.indexOf(vr_viagem) >= ar_listaViagens.length - 1) {
+            div_msg.innerHTML += `<br>${ar_listaViagens[ar_listaViagens.length - 1]}`
+        } else {
+            div_msg.innerHTML += `<br>Ainda não viajou.`
+        }
+    }
+
+</script>
+
+</html>

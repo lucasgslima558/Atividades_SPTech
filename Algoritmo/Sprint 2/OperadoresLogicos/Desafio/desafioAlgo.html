@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARI EDACOS</title>
+</head>
+
+<body>
+
+    <h1>SARI EDACOS</h1>
+
+    <div id="div_parametros">
+        <h4>Dados do Funcionário</h4>
+
+        Nome do Funcionário: <input type="text" id="ipt_nome">
+        <br><br>
+
+        Salário inicial: <input type="text" id="ipt_salarioIni">
+        <br><br>
+
+        Salário final: <input type="text" id="ipt_salarioFin">
+        <br><br>
+
+        Mês corrente: <select id="sel_mes">
+            <option value="0">Selecione...</option>
+            <option value="1">Janeiro</option>
+            <option value="2">Fevereiro</option>
+            <option value="3">Março</option>
+            <option value="4">Abril</option>
+            <option value="5">Maio</option>
+            <option value="6">Junho</option>
+            <option value="7">Julho</option>
+            <option value="8">Agosto</option>
+            <option value="9">Setembro</option>
+            <option value="10">Outubro</option>
+            <option value="11">Novembro</option>
+            <option value="12">Dezembro</option>
+        </select>
+        <br><br>
+
+        <button onclick="registrarParametros()">Registrar Parâmetros</button>
+    </div>
+
+    <div id="div_salario">
+        <!-- Dados se revelam no aperto do botão "Registrar Parâmetros". -->
+    </div>
+
+    <div id="div_encerramento">
+        <!-- Dados se revelam no aperto do botão "Pagar Salário", aparecendo junto da div_salario. -->
+    </div>
+
+    <button onclick="encerrarDia()">Encerrar dia</button>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+    var vr_nome = ''
+    var vr_salarioIni = 0
+    var vr_salarioFin = 0
+    var vr_mes = ''
+    var vr_salarioConc = 0
+    var vr_quantiaPraia = 0
+    var vr_quantiaJardim = 0
+    var vr_quantiaPesca = 0
+    var vr_precoPraia = 100.0
+    var vr_precoJardim = 120.0
+    var vr_precoPesca = 80.0
+    var vr_custoPraia = 0
+    var vr_custoJardim = 0
+    var vr_custoPesca = 0
+    var vr_valorTotal = 0
+    var vr_totalComDesconto = 0
+    var vr_quantiaTotal = 0
+
+    function registrarParametros() {
+        vr_salarioIni = Number(ipt_salarioIni.value)
+        vr_salarioFin = Number(ipt_salarioFin.value)
+        vr_mes = sel_mes.value
+        div_msg.innerHTML = ''
+
+
+        if (vr_salarioIni > 3000 && vr_salarioFin < (vr_salarioIni * 4) && (vr_mes >= 1 && vr_mes <= 12) && vr_salarioFin > vr_salarioIni) {
+            alert('Correto!')
+            div_parametros.style.display = "none";
+            div_salario.innerHTML = `<h4>Dados de Venda</h4>
+            Salário concluído do funcionário: <input type="text" id="ipt_salarioConc">
+            <br><br>
+            Quantidade de cadeiras de praia vendidas: <input type="text" id="ipt_quantiaPraia">
+            <br><br>
+            Quantidade de cadeiras de jardim vendidas: <input type="text" id="ipt_quantiaJardim">
+            <br><br>
+            Quantidade de cadeiras de pesca vendidas: <input type="text" id="ipt_quantiaPesca">
+            <br><br>
+            <button onclick="pagarSalario()">Pagar o salário</button>
+            <br>`
+
+        } else {
+            alert('Validações obstruídas; Verifique se as regras abaixo das informações estão corretas:')
+            div_msg.innerHTML = '<br>Salário inicial tem de ser no mínimo 3001;<br>Salário final tem de ser menor que quatro vezes o inicial;<br>Salário final não pode ser menor que o inicial;<br>Mês corrente tem de estar entre 1 e 12.'
+        }
+
+    }
+
+    function pagarSalario() {
+        vr_nome = ipt_nome.value
+        vr_salarioConc = Number(ipt_salarioConc.value)
+        vr_quantiaPraia = Number(ipt_quantiaPraia.value)
+        vr_quantiaJardim = Number(ipt_quantiaJardim.value)
+        vr_quantiaPesca = Number(ipt_quantiaPesca.value)
+        vr_quantiaTotal = vr_quantiaPraia + vr_quantiaJardim + vr_quantiaPesca
+        vr_custoPraia += vr_quantiaPraia * vr_precoPraia
+        vr_custoJardim += vr_quantiaJardim * vr_precoJardim
+        vr_custoPesca += vr_quantiaPesca * vr_precoPesca
+        vr_desconto1 = 0
+        vr_desconto2 = 0
+        vr_desconto3 = 0
+        vr_desconto4 = 0
+
+        if (vr_nome != '' && vr_salarioConc >= vr_salarioIni && vr_salarioConc <= vr_salarioFin && (vr_quantiaPraia >= 0 || vr_quantiaJardim >= 0 || vr_quantiaPesca >= 0)) {
+            div_msg.innerHTML = ''
+
+            if ((vr_mes >= 1 && vr_mes <= 5) || (vr_mes >= 10 && vr_mes <= 12)) {
+                vr_desconto1 = vr_precoJardim * 0.072
+                vr_precoJardim = vr_precoJardim - vr_desconto1
+
+            } if ((vr_mes >= 4 && vr_mes <= 10) && vr_quantiaPesca > 3) {
+                vr_desconto2 = vr_precoPesca * 0.0609
+                vr_precoPesca = vr_precoPesca - vr_desconto2
+            }
+
+            vr_total = vr_custoJardim + vr_custoPraia + vr_custoPesca
+            vr_totalComDesconto += vr_total
+
+            if (vr_total > 400 && vr_quantiaPraia == 0 && vr_quantiaPesca >= 1) {
+                vr_desconto3 = vr_total * 0.025
+                vr_totalComDesconto = vr_totalComDesconto - vr_desconto3
+
+            } if (vr_custoJardim > vr_custoPraia && vr_custoJardim > vr_custoPesca) {
+                vr_desconto4 = vr_total * 0.055
+                vr_totalComDesconto = vr_totalComDesconto - vr_desconto4
+            }
+
+            vr_descontos = vr_desconto1 + vr_desconto2 + vr_desconto3 + vr_desconto4
+            vr_porcentagem = (vr_total / vr_salarioConc) * 100
+
+            if (vr_salarioConc >= vr_salarioIni && vr_salarioConc <= vr_salarioFin) {
+                if (vr_porcentagem <= 30.5) {
+                    alert('Compra aprovada. Prossiga!')
+                } else {
+                    alert('Compra negada. Tente novamente!')
+                }
+            } else if (vr_salarioConc > vr_salarioFin) {
+                if (vr_porcentagem <= 20.75) {
+                    alert('Compra aprovada. Prossiga!')
+                } else {
+                    alert('Compra negada. Tente novamente!')
+                }
+            }
+
+            vr_restante = Math.floor(vr_totalComDesconto)
+
+            var vr_nota200 = 0
+            var vr_nota50 = 0
+            var vr_nota20 = 0
+            var vr_nota5 = 0
+            var vr_nota1 = 0
+
+            if (vr_restante >= 200) {
+                vr_nota200 = Math.floor(vr_restante / 200)
+                vr_restante = vr_restante - (vr_nota200 * 200)
+            }
+
+            if (vr_restante >= 50) {
+                vr_nota50 = Math.floor(vr_restante / 50)
+                vr_restante = vr_restante - (vr_nota50 * 50)
+            }
+
+            if (vr_restante >= 20) {
+                vr_nota20 = Math.floor(vr_restante / 20)
+                vr_restante = vr_restante - (vr_nota20 * 20)
+            }
+
+            if (vr_restante >= 5) {
+                vr_nota5 = Math.floor(vr_restante / 5)
+                vr_restante = vr_restante - (vr_nota5 * 5)
+            }
+
+            if (vr_restante >= 1) {
+                vr_nota1 = Math.floor(vr_restante / 1)
+                vr_restante = vr_restante - (vr_nota1 * 1)
+            }
+
+            div_msg.innerHTML = `<br><h3>DADOS DO COMPRADOR</h3>Nome: ${vr_nome}<br>Salário: ${vr_salarioConc.toFixed(2)}<br>Salário líquido: ${vr_salarioConc - vr_totalComDesconto.toFixed(2)}<br><h3>DADOS DA TRANSAÇÃO</h3>Quantidade: ${vr_quantiaTotal.toFixed(2)}<br>Valor inicial: ${vr_total.toFixed(2)}<br>Valor do desconto: ${vr_descontos.toFixed(2)}<br>Valor com desconto aplicado: ${vr_totalComDesconto.toFixed(2)}<br><h3>CÉDULAS UTILIZADAS</h3>Notas de 200: ${vr_nota200}<br>Notas de 50: ${vr_nota50}<br>Notas de 20: ${vr_nota20}<br>Notas de 5: ${vr_nota5}<br>Notas de 1: ${vr_nota1}`
+
+        } else {
+            alert('Validações obstruídas; Verifique se as regras abaixo das informações estão corretas:')
+            div_msg.innerHTML = '<br>Nome tem de ser preenchido;<br>Salário tem de ser maior ou igual ao Salário Inicial do intervalo;<br>Salário tem de ser menor ou igual ao Salário Final;<br>As quantidades de cadeiras não podem ser negativas.'
+        }
+
+    }
+
+
+
+    function encerrarDia() {
+        /* Valores percentuais estão incorretos, só funcionam com o total sem desconto. 
+        Não consegui entender como resolver esse problema, então, em vez de fazer gambiarra,
+        resolvi entregar errado.*/
+        var vr_percValorPraia = (vr_custoPraia / vr_totalComDesconto) * 100
+        var vr_percValorJardim = (vr_custoJardim / vr_totalComDesconto) * 100
+        var vr_percValorPesca = (vr_custoPesca / vr_totalComDesconto) * 100
+        var vr_percQuantiaPraia = (vr_quantiaPraia / vr_quantiaTotal) * 100
+        var vr_percQuantiaJardim = (vr_quantiaJardim / vr_quantiaTotal) * 100
+        var vr_percQuantiaPesca = (vr_quantiaPesca / vr_quantiaTotal) * 100
+        div_msg.innerHTML = `Quantidade total de cadeiras vendidas: ${vr_quantiaPraia + vr_quantiaJardim + vr_quantiaPesca}<br>Valor total da venda: ${vr_total}<br><b>Proporção em Valor</b><br>Praia: ${vr_percValorPraia.toFixed(2)}%<br>Jardim: ${vr_percValorJardim.toFixed(2)}%<br> Pesca: ${vr_percValorPesca.toFixed(2)}%<br><b>Proporção em Quantidade</b><br>Praia: ${vr_percQuantiaPraia.toFixed(2)}%<br>Jardim: ${vr_percQuantiaJardim.toFixed(2)}%<br>Pesca ${vr_percQuantiaPesca.toFixed(2)}%`
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequência</title>
+</head>
+<body>
+    
+    <h1>Aprovação Escolar</h1>
+
+    Insira a nota de um aluno: <input type="text" id="ipt_nota">
+    <br><br>
+
+    Insira a frequência de um aluno: <input type="text" id="ipt_frequencia">
+    <br><br>
+
+    <button onclick="avaliarAluno()">Avaliar aluno</button>
+
+</body>
+
+<script>
+
+    function avaliarAluno() {
+        var vr_nota = Number(ipt_nota.value)
+        var vr_frequencia = Number(ipt_frequencia.value)
+
+        if (vr_nota >= 6 && vr_frequencia >= 75) {
+            alert('Parabéns! Aprovado!')
+        } else {
+            alert('Infelizmente, não foi dessa vez.')
+        }
+    }
+    
+</script>
+
+</html>
