@@ -63,7 +63,8 @@
 
     // Para participação de item no total de produtos
     let vr_qtdTotalProdutos = 0
-    
+    let ar_qtdTotalCategoria = []
+
     // Para contabilizar a quantidade de vendas
     let vr_contadorVenda = 0
 
@@ -79,7 +80,7 @@
         div_msg.innerHTML = ''
         div_erro.innerHTML = ''
 
-        if (vr_idProduto != 0) {
+        if (vr_idProduto <= 0) {
             erro += `<br>A identificação do produto é obrigatório.`
         }
         if (vr_qtdProduto <= 0 || vr_qtdProduto % 1 != 0) {
@@ -130,6 +131,16 @@
                 ar_listaPrecoMedioEstoque.push(vr_precoUnitario)
                 vr_qtdTotalProdutos += vr_qtdProduto
 
+                if (vr_categoria == 1) {
+                    ar_qtdTotalCategoria.push(vr_qtdProduto)
+                } else if (vr_categoria == 2) {
+                    ar_qtdTotalCategoria.push(vr_qtdProduto)
+                } else if (vr_categoria == 3) {
+                    ar_qtdTotalCategoria.push(vr_qtdProduto)
+                } else {
+                    ar_qtdTotalCategoria.push(vr_qtdProduto)
+                }
+
                 div_msg.innerHTML = `Produto ${ar_listaIdProduto[vr_idProduto]} cadastrado e estoque atualizado.`
             } else {
                 if (vr_categoria != ar_listaCategoria[vr_idProduto]) {
@@ -141,6 +152,15 @@
                     let qtdNova = vr_qtdProduto
                     let precoNovo = vr_precoUnitario
                     vr_qtdTotalProdutos += vr_qtdProduto
+                    if (vr_categoria == 1) {
+                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
+                    } else if (vr_categoria == 2) {
+                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
+                    } else if (vr_categoria == 3) {
+                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
+                    } else {
+                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
+                    }
 
                     ar_listaQtdProduto[vr_idProduto] += vr_qtdProduto
                     ar_listaPrecoMedioEstoque[vr_idProduto] = ((qtdAntiga * precoAntigo) + (qtdNova * precoNovo)) / (qtdAntiga + qtdNova);
@@ -208,26 +228,31 @@
     }
 
     function exibirLista() {
-        if (sel_time.value == 0) {
+
+        div_lista.innerHTML = ''
+
+        // Não acertei em nenhuma das listas. A lógica do FOR se tornou uma dificuldade para mim.
+        if (sel_tipoLista.value == 0) {
             alert('Erro')
-        } else if (sel_time.value == 1) {
+        } else if (sel_tipoLista.value == 1) {
             for (let vr_contadorLista = 0; vr_contadorLista < vr_contadorVenda; vr_contadorLista++) {
-                div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>PPreço de Venda: ${vr_precoVendaMinimo}`
+                div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}`
             }
-        } else if (sel_time.value == 2) {
+        } else if (sel_tipoLista.value == 2) {
             for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
                 div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%`
             }
-        } else if (sel_time.value == 3) {
+        } else if (sel_tipoLista.value == 3) {
             for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
                 if (vr_contadorLista == vr_categoria) {
-                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}`
+                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%<br>Participação do item no total da categoria: ${(ar_listaQtdProduto[vr_idProduto] / ar_qtdTotalCategoria[vr_categoria]) / vr_qtdProduto * 100}`
                 }
             }
         } else {
             for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
                 if (vr_ContadorLista == vr_idProduto) {
-                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}`
+                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%<br>Participação do item no total da categoria: ${(ar_listaQtdProduto[vr_idProduto] / ar_qtdTotalCategoria[vr_categoria]) / vr_qtdProduto * 100}`
+                    break;
                 }
             }
         }
