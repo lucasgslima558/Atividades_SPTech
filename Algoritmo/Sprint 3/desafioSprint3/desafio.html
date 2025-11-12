@@ -11,7 +11,7 @@
 
     <h1>Movimentação de Estoque</h1>
 
-    Identificação do produto (ID, numérico): <input type="number" id="ipt_idProduto" placeholder="1">
+    Identificação do produto (ID): <input type="text" id="ipt_idProduto" placeholder="1">
     <br><br>
 
     Quantidade do produto a ser movimentada: <input type="number" id="ipt_qtdProduto" placeholder="10">
@@ -34,12 +34,12 @@
 
     <select id="sel_tipoLista">
         <option value="0">Selecione uma opção...</option>
-        <option value="1">Lista de Venda Promocional</option>
-        <option value="2">Lista Geral</option>
-        <option value="3">Lista por Categoria</option>
-        <option value="4">Lista Produto</option>
+        <option value="1"> Lista de Venda Promocional</option>
+        <option value="2"> Lista Geral</option>
+        <option value="3"> Lista por Categoria</option>
+        <option value="4"> Lista por Produto</option>
     </select>
-    <button onclick="exibirLista()">Exibir Lista</button>
+    <button onclick="exibirLista()">Exibir</button>
     <br><br>
 
     <div id="div_msg"></div>
@@ -49,212 +49,214 @@
 
 </body>
 <script>
-    let ar_listaIdProduto = []
-    let ar_listaQtdProduto = []
-    let ar_listaPrecoMedioEstoque = []
-    let ar_listaCategoria = []
+    let ar_idProduto = []
+    let ar_qtdProduto = []
+    let ar_categoria = []
+    let ar_precoMedioEstoque = []
+    let ar_precoVendaMinimo = []
+    let ar_acrescimo = [1.10, 1.205, 1.175, 1.32]
 
-    // Utilizei ID numérico por dificuldades 
-    let vr_idProduto = 0
-    let vr_qtdProduto = 0
-    let vr_categoria = 0
-    let vr_precoUnitario = 0
-    let vr_precoVendaMinimo = 0
+    let ar_cat1 = []
+    let ar_cat2 = []
+    let ar_cat3 = []
+    let ar_cat4 = []
+
+    let idProduto = ''
+    let qtdProduto = 0
+    let precoUnitario = 0
+    let categoria = 0
 
     // Para participação de item no total de produtos
-    let vr_qtdTotalProdutos = 0
-    let ar_qtdTotalCategoria = []
+    let precoTotalProdutos = 0
+    let ar_precoTotalCategoria = []
 
     // Para contabilizar a quantidade de vendas
-    let vr_contadorVenda = 0
+    let index = 0
+
+    /* for (index = 0; index < ar_idProduto.length; index++) {
+            if (ar_idProduto[index] == idProduto) {
+                break;
+            }
+    } */
 
     let erro = ''
 
-    function validar() {
-        vr_idProduto = ipt_idProduto.value
-        vr_qtdProduto = Number(ipt_qtdProduto.value)
-        vr_categoria = Number(ipt_categoria.value)
-        vr_precoUnitario = Number(ipt_precoUnitario.value)
+    function validarValores() {
+        idProduto = ipt_idProduto.value
+        qtdProduto = Number(ipt_qtdProduto.value)
+        categoria = Number(ipt_categoria.value)
+        precoUnitario = Number(ipt_precoUnitario.value)
 
         erro = ''
-        div_msg.innerHTML = ''
-        div_erro.innerHTML = ''
 
-        if (vr_idProduto <= 0) {
-            erro += `<br>A identificação do produto é obrigatório.`
+        if (idProduto == '') {
+            erro += `<br>A identificação do produto é obrigatória.`
         }
-        if (vr_qtdProduto <= 0 || vr_qtdProduto % 1 != 0) {
-            erro += `<br>A quantidade do produto é obrigatória e deve ser um número inteiro positivo.`
+        if (qtdProduto <= 0 || qtdProduto % 1 != 0) {
+            erro += `<br>A quantidade deve ser um número inteiro positivo.`
         }
-        if (vr_categoria <= 0 || vr_categoria >= 5) {
-            erro += `<br>A categoria deve ser um dos seguintes valores: 1, 2, 3 ou 4.`
+        if (categoria < 1 || categoria > 4) {
+            erro += `<br>A categoria deve ser um dos valores: 1, 2, 3 ou 4.`
         }
-        if (vr_precoUnitario <= 0) {
+        if (precoUnitario <= 0) {
             erro += `<br>O preço unitário deve ser um valor monetário positivo.`
         }
 
         if (erro != '') {
             div_erro.innerHTML = `${erro}`
-        } else {
-            // Atribuição do PVM
-            if (vr_categoria == 1) {
-                vr_precoVendaMinimo = vr_precoUnitario * 1.10
-            } else if (vr_categoria == 2) {
-                vr_precoVendaMinimo = vr_precoUnitario * 1.205
-            } else if (vr_categoria == 3) {
-                vr_precoVendaMinimo = vr_precoUnitario * 1.175
-            } else {
-                vr_precoVendaMinimo = vr_precoUnitario * 1.32
-            }
         }
     }
 
     function comprarProduto() {
-        validar()
-        let incluiId = false
-
-        // FOR para substituir uso do includes() e descobrir se um ID é presente
-        for (let vr_contadorIncludesId = 0; vr_contadorIncludesId < ar_listaIdProduto.length; vr_contadorIncludesId++) {
-            if (vr_contadorIncludesId == ar_listaIdProduto[vr_contadorIncludesId]) {
-                incluiId = true
-                break;
-            } else {
-                incluiId = false
-            }
-        }
+        validarValores()
 
         if (erro == '') {
-            if (incluiId == false) {
-                ar_listaIdProduto.push(vr_idProduto)
-                ar_listaQtdProduto.push(vr_qtdProduto)
-                ar_listaCategoria.push(vr_categoria)
-                ar_listaPrecoMedioEstoque.push(vr_precoUnitario)
-                vr_qtdTotalProdutos += vr_qtdProduto
 
-                if (vr_categoria == 1) {
-                    ar_qtdTotalCategoria.push(vr_qtdProduto)
-                } else if (vr_categoria == 2) {
-                    ar_qtdTotalCategoria.push(vr_qtdProduto)
-                } else if (vr_categoria == 3) {
-                    ar_qtdTotalCategoria.push(vr_qtdProduto)
-                } else {
-                    ar_qtdTotalCategoria.push(vr_qtdProduto)
-                }
-
-                div_msg.innerHTML = `Produto ${ar_listaIdProduto[vr_idProduto]} cadastrado e estoque atualizado.`
-            } else {
-                if (vr_categoria != ar_listaCategoria[vr_idProduto]) {
-                    alert(`A categoria informada (${vr_categoria}) é diferente da categoria cadastrada (${ar_listaCategoria[vr_idProduto]}) para o produto ${vr_idProduto}. Não é possível realizar a compra.`)
-                } else {
-                    // Para facilitar minha compreensão
-                    let qtdAntiga = ar_listaQtdProduto[vr_idProduto]
-                    let precoAntigo = ar_listaPrecoMedioEstoque[vr_idProduto]
-                    let qtdNova = vr_qtdProduto
-                    let precoNovo = vr_precoUnitario
-                    vr_qtdTotalProdutos += vr_qtdProduto
-                    if (vr_categoria == 1) {
-                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
-                    } else if (vr_categoria == 2) {
-                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
-                    } else if (vr_categoria == 3) {
-                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
-                    } else {
-                        ar_qtdTotalCategoria[vr_categoria] += vr_qtdProduto
-                    }
-
-                    ar_listaQtdProduto[vr_idProduto] += vr_qtdProduto
-                    ar_listaPrecoMedioEstoque[vr_idProduto] = ((qtdAntiga * precoAntigo) + (qtdNova * precoNovo)) / (qtdAntiga + qtdNova);
-
-
-                    div_msg.innerHTML = `Compra do produto ${ar_listaIdProduto[vr_idProduto]} registrada. Estoque atualizado para ${ar_listaQtdProduto[vr_idProduto]}. Novo PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}`
-                }
-            }
-        }
-    }
-    // vr_precoMedioEstoque = (ar.listaQtdProduto[vr_idProduto] + ar_listaPrecoMedioEstoque[vr_idProduto]) * (vr_qtdProduto + vr_precoUnitario) / vr_qtdProduto
-    function venderProduto() {
-        validar()
-
-        let incluiId = false
-        let incluiCategoria = false
-
-        // FOR para substituir uso do includes() e descobrir se um ID é presente
-        for (let vr_contadorIncludesId = 0; vr_contadorIncludesId < ar_listaIdProduto.length; vr_contadorIncludesId++) {
-            if (vr_contadorIncludesId == ar_listaIdProduto[vr_contadorIncludesId]) {
-                incluiId = true
-                break;
-            } else {
-                incluiId = false
-            }
-        }
-
-        // FOR para substituir o uso do includes() e descobrir se uma categoria é presente
-        for (let vr_contadorIncludesCategoria = 0; vr_contadorIncludesCategoria <= 4; vr_contadorIncludesCategoria++) {
-            if (vr_contadorIncludesCategoria == ar_listaCategoria[vr_contadorIncludesCategoria]) {
-                incluiCategoria = true
-                break;
-            } else {
-                incluiCategoria = false
-            }
-        }
-
-        if (incluiId == false) {
-            alert(`Produto ${vr_idProduto} não encontrado no cadastro. Não é possível realizar a venda.`)
-        } else if (incluiCategoria == false) {
-            alert(`A categoria informada (${vr_categoria}) é diferente da categoria cadastrada (${ar_listaCategoria[vr_idProduto]}) para o produto ${vr_idProduto}. Não é possível realizar a compra.`)
-        } else if (vr_qtdProduto > ar_listaQtdProduto[vr_idProduto]) {
-            alert(`Quantidade informada (${vr_qtdProduto}) excede a Quantidade em Estoque disponível (${ar_listaQtdProduto[vr_idProduto]}) para o produto ${vr_idProduto}. Venda não realizada.`)
-        } else {
-            if (vr_precoVendaMinimo >= vr_precoUnitario) {
-                ar_listaQtdProduto[vr_idProduto] -= vr_qtdProduto
-                vr_contadorVenda++
-                div_msg.innerHTML = `Venda do produto ${vr_idProduto} registrada. Estoque atualizado para ${ar_listaQtdProduto[vr_idProduto]}.`
-            } else {
-                let vr_escolhaPrompt = ''
-
-                vr_escolhaPrompt.prompt(`O Preço Unitário informado (${vr_precoUnitario}) é menor que o Preço de Venda Mínimo (${vr_precoVendaMinimo}). Confirmar a venda promocional? (Responda com Sim/s ou Não/n)`)
-
-                if (vr_escolhaPrompt == 'Sim' || vr_escolhaPrompt == 'S' || vr_escolhaPrompt == 'sim' || vr_escolhaPrompt == 's') {
-                    ar_listaQtdProduto[vr_idProduto] -= vr_qtdProduto
-                    vr_contadorVenda++
-                    div_msg.innerHTML = `Venda do produto ${vr_idProduto} registrada. Estoque atualizado para ${ar_listaQtdProduto[vr_idProduto]}.`
-                } else if (vr_escolhaPrompt == 'Não' || vr_escolhaPrompt == 'N' || vr_escolhaPrompt == 'não' || vr_escolhaPrompt == 'n') {
-                    div_msg.innerHTML = `O Preço Unitário informado (${vr_precoUnitario}) é menor que o Preço de Venda Mínimo (${vr_precoVendaMinimo}). Venda não realizada.`
-                } else {
-                    div_msg.innerHTML = `Mensagem inválida. Venda não realizada.`
-                }
-            }
-        }
-    }
-
-    function exibirLista() {
-
-        div_lista.innerHTML = ''
-
-        // Não acertei em nenhuma das listas. A lógica do FOR se tornou uma dificuldade para mim.
-        if (sel_tipoLista.value == 0) {
-            alert('Erro')
-        } else if (sel_tipoLista.value == 1) {
-            for (let vr_contadorLista = 0; vr_contadorLista < vr_contadorVenda; vr_contadorLista++) {
-                div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}`
-            }
-        } else if (sel_tipoLista.value == 2) {
-            for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
-                div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%`
-            }
-        } else if (sel_tipoLista.value == 3) {
-            for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
-                if (vr_contadorLista == vr_categoria) {
-                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%<br>Participação do item no total da categoria: ${(ar_listaQtdProduto[vr_idProduto] / ar_qtdTotalCategoria[vr_categoria]) / vr_qtdProduto * 100}`
-                }
-            }
-        } else {
-            for (let vr_contadorLista = 0; vr_contadorLista < ar_listaIdProduto.length; vr_contadorLista++) {
-                if (vr_ContadorLista == vr_idProduto) {
-                    div_lista.innerHTML += `ID: ${ar_listaIdProduto[vr_idProduto]}<br>Quantidade em estoque: ${ar_listaQtdProduto[vr_idProduto]}<br>PME: ${ar_listaPrecoMedioEstoque[vr_idProduto]}<br>Categoria: ${ar_listaCategoria[vr_idProduto]}<br>Preço de Venda: ${vr_precoVendaMinimo}<br>Participação do item no total de produtos: ${ar_listaQtdProduto[vr_idProduto] / vr_qtdProduto * 100}%<br>Participação do item no total da categoria: ${(ar_listaQtdProduto[vr_idProduto] / ar_qtdTotalCategoria[vr_categoria]) / vr_qtdProduto * 100}`
+            for (index = 0; index < ar_idProduto.length; index++) {
+                if (ar_idProduto[index] == idProduto) {
                     break;
                 }
             }
+
+            if (index == ar_idProduto.length) {
+                ar_idProduto.push(idProduto)
+                ar_qtdProduto.push(qtdProduto)
+                ar_categoria.push(categoria)
+                ar_precoMedioEstoque.push(precoUnitario)
+                ar_precoVendaMinimo.push(ar_precoMedioEstoque[index])
+                precoTotalProdutos += precoUnitario
+
+                if (categoria == 1) {
+                    ar_precoTotalCategoria.push(precoUnitario)
+                } else if (categoria == 2) {
+                    ar_precoTotalCategoria.push(precoUnitario)
+                } else if (categoria == 3) {
+                    ar_precoTotalCategoria.push(precoUnitario)
+                } else {
+                    ar_precoTotalCategoria.push(precoUnitario)
+                }
+
+                div_msg.innerHTML = `Produto ${ar_idProduto[index]} cadastrado e estoque atualizado.`
+            } else {
+                if (categoria != ar_categoria[index]) {
+                    alert(`A categoria informada (${categoria}) é diferente da categoria cadastrada (${ar_categoria[index]}) para o produto ${idProduto}. Não é possível realizar a compra.`)
+                } else {
+                    // Para facilitar minha compreensão
+                    let qtdAntiga = ar_qtdProduto[index]
+                    let precoAntigo = ar_precoMedioEstoque[index]
+                    let qtdNova = qtdProduto
+                    let precoNovo = precoUnitario
+
+                    ar_qtdProduto[index] += qtdProduto
+                    ar_precoMedioEstoque[index] = ((qtdAntiga * precoAntigo) + (qtdNova * precoNovo)) / (qtdAntiga + qtdNova);
+
+                    for (let indexCategoria = 0; indexCategoria < ar_categoria.length; indexCategoria++) {
+                        if (ar_categoria[indexCategoria] == categoria) {
+                            ar_precoVendaMinimo[indexCategoria] = ar_precoMedioEstoque[indexCategoria] * ar_acrescimo[categoria - 1]
+                            console.log(ar_precoVendaMinimo)
+                            break;
+                        }
+                    }
+
+                    div_msg.innerHTML = `Compra do produto ${ar_idProduto[index]} registrada. Estoque atualizado para ${ar_qtdProduto[index]}. Novo PME: ${ar_precoMedioEstoque[index].toFixed(2)}`
+                }
+            }
+        }
+    }
+
+    function venderProduto() {
+        validarValores()
+
+        if (erro == '') {
+
+            for (index = 0; index < ar_idProduto.length; index++) {
+                if (ar_idProduto[index] == idProduto) {
+                    break;
+                }
+            }
+
+
+            if (index == ar_idProduto.length) {
+                alert(`Produto ${idProduto} não encontrado no cadastro. Não é possível realizar a venda.`)
+            } else if (categoria != ar_categoria[index]) {
+                alert(`A categoria informada (${categoria}) é diferente da categoria cadastrada (${ar_categoria[index]}) para o produto ${idProduto}. Não é possível realizar a compra.`)
+            } else if (qtdProduto > ar_qtdProduto[index]) {
+                alert(`Quantidade informada (${qtdProduto}) excede a Quantidade em Estoque disponível (${ar_qtdProduto[index]}) para o produto ${idProduto}. Venda não realizada.`)
+            } else {
+                if (precoUnitario >= ar_precoVendaMinimo[index]) {
+                    ar_qtdProduto[index] -= qtdProduto
+                    div_msg.innerHTML = `Venda do produto ${idProduto} registrada. Estoque atualizado para ${ar_qtdProduto[index]}.`
+                    precoTotalProdutos -= precoUnitario
+
+                    if (categoria == 1) {
+                        ar_precoTotalCategoria[index] -= precoUnitario
+                    } else if (categoria == 2) {
+                        ar_precoTotalCategoria[index] -= precoUnitario
+                    } else if (categoria == 3) {
+                        ar_precoTotalCategoria[index] -= precoUnitario
+                    } else {
+                        ar_precoTotalCategoria[index] -= precoUnitario
+                    }
+
+                } else {
+                    let escolhaPrompt = ''
+
+                    escolhaPrompt = prompt(`O Preço Unitário informado (${precoUnitario}) é menor que o Preço de Venda Mínimo (${ar_precoVendaMinimo[index]}). Confirmar a venda promocional? (Responda com Sim/s ou Não/n)`)
+
+                    if (escolhaPrompt == 'Sim' || escolhaPrompt == 'S' || escolhaPrompt == 'sim' || escolhaPrompt == 's') {
+                        ar_qtdProduto[index] -= qtdProduto
+                        div_msg.innerHTML = `Venda do produto ${idProduto} registrada. Estoque atualizado para ${ar_qtdProduto[index]}.`
+                        precoTotalProdutos -= precoUnitario
+
+                        if (categoria == 1) {
+                            ar_precoTotalCategoria[index] -= precoUnitario
+                        } else if (categoria == 2) {
+                            ar_precoTotalCategoria[index] -= precoUnitario
+                        } else if (categoria == 3) {
+                            ar_precoTotalCategoria[index] -= precoUnitario
+                        } else {
+                            ar_precoTotalCategoria[index] -= precoUnitario
+                        }
+
+                    } else if (escolhaPrompt == 'Não' || escolhaPrompt == 'N' || escolhaPrompt == 'não' || escolhaPrompt == 'n') {
+                        div_msg.innerHTML = `O Preço Unitário informado (${precoUnitario}) é menor que o Preço de Venda Mínimo (${ar_precoVendaMinimo[index]}). Venda não realizada.`
+                    } else {
+                        div_msg.innerHTML = `Mensagem inválida. Venda não realizada.`
+                    }
+                }
+            }
+        }
+
+    }
+
+    function exibirLista() {
+        validarValores()
+
+        div_lista.innerHTML = ''
+
+        // Fiz tudo o que eu consegui nas listas, mas infelizmente não consegui entregá-las de forma concisa.
+        if (sel_tipoLista.value == 1) {
+            for (index = 0; index < ar_idProduto.length; index++) {
+                div_.innerHTML += `ID: ${ar_idProduto[index]}<br>Quantidade em estoque: ${ar_qtdProduto[index]}<br>PME: ${ar_precoMedioEstoque[index]}<br>Categoria: ${ar_categoria[index]}<br>Preço de Venda: ${precoVendaMinimo}`
+            }
+        } else if (sel_tipoLista.value == 2) {
+            for (index = 0; index < ar_idProduto.length; index++) {
+                div_.innerHTML += `ID: ${ar_idProduto[index]}<br>Quantidade em estoque: ${ar_qtdProduto[index]}<br>PME: ${ar_precoMedioEstoque[index]}<br>Categoria: ${ar_categoria[index]}<br>Participação do item no total de produtos: ${ar_precoMedioEstoque[index] / precoTotalProdutos * 100}%`
+            }
+        } else if (sel_tipoLista.value == 3) {
+            for (index = 0; index < ar_idProduto.length; index++) {
+                if (contador == categoria) {
+                    div_.innerHTML += `ID: ${ar_idProduto} i[index]}<br>Quantidade em estoque: ${ar_qtdProduto[index]}<br>PME: ${ar_precoMedioEstoque[index]}<br>Categoria: ${ar_categoria[index]}<br>Participação do item no total de produtos: ${ar_precoMedioEstoque[index] / precoTotalProdutos * 100}%<br>Participação do item no total da categoria: ${ar_precoMedioEstqoue[index] / ar_precoTotalCategoria[index] * 100}%`
+                }
+            }
+        } else if (sel_tipoLista.value == 4) {
+            for (index = 0; index < ar_idProduto.length; index++) {
+                if (ar_idProduto[index] == idProduto) {
+                    div_lista.innerHTML += `ID: ${ar_idProduto[index]}<br>Quantidade em estoque: ${ar_qtdProduto[index]}<br>PME: ${ar_precoMedioEstoque[index]}<br>Categoria: ${ar_categoria[index]}<br>Preço de Venda: ${ar_precoVendaMinimo[index]}<br>Participação do item no total de produtos: ${ar_precoMedioEstoque[index] / precoTotalProdutos * 100}%<br>Participação do item no total da categoria: ${ar_precoMedioEstoque[index] / ar_precoTotalCategoria[index] * 100}%`
+                }
+            }
+        } else {
+            alert('Erro na escolha da lista.')
         }
     }
 
