@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortear</title>
+</head>
+
+<body>
+
+    <h1>Sortear Nota</h1>
+
+    <button onclick="pedraPapelTesoura()">Sortear Nota para Aluno</button>
+    <br><br>
+
+    <div id="div_img"></div>
+
+    <div id="div_msg"></div>
+
+
+    <!--<img src="img/pedra.jpeg" alt="" style="height: 200px;"> 
+    <img src="img/papel.avif" alt="" style="height: 200px;">
+    <img src="img/tesoura.webp" alt="" style="height: 200px;"> -->
+
+</body>
+
+<script>
+    let contadorj1 = 0
+    let contadorj2 = 0
+    var jogadores = []
+    var escolha = []
+
+    function pedraPapelTesoura() {
+
+
+        div_img.innerHTML = ''
+        div_msg.innerHTML = ''
+
+        for (let indexJogador = 0; indexJogador < 1; indexJogador++) {
+            jogadores.push((Math.random() * 2).toFixed(2))
+
+            if (jogadores[indexJogador] < 0) {
+                escolha.push(0)
+            } else if (jogadores[indexJogador] >= 1 && jogadores[indexJogador] < 2) {
+                escolha.push(1)
+            } else {
+                escolha.push(2)
+            }
+        }
+
+        if (jogadores[0] == jogadores[1]) {
+            div_msg.innerHTML = `Houve empate.`
+        } else {
+            if (jogadores[0] == 0 && jogadores[1] == 2) {
+                contadorj1++
+                div_msg.innerHTML = `O jogador 1 ganhou!`
+            } else if (jogadores[0] == 0 && jogadores[1] == 3) {
+                contadorj2++
+                div_msg.innerHTML = `O jogador 2 ganhou!`
+            } else if (jogadores[0] == 3 && jogadores[1] == 1) {
+                contadorj1++
+                div_msg.innerHTML = `O jogador 1 ganhou!`
+            } else if (jogadores[0] == 3 && jogadores[1] == 2) {
+                contadorj2++
+                div_msg.innerHTML = `O jogador 2 ganhou!`
+            }
+        }
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperatura</title>
+</head>
+<body>
+    
+    <h1>Sorteio de Temperatura</h1>
+
+    <button onclick="sortearTemperatura()">Sortear Temperatura</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function sortearTemperatura() {
+        let tempMinima = -20
+        let tempMaxima = 20
+        var tempRandom = (Math.random() * (tempMinima - tempMaxima) - tempMinima).toFixed(0)
+        
+        div_msg.innerHTML = `Temperatura sorteada: ${tempRandom}`
+
+        if (tempRandom < 1) {
+            div_msg.innerHTML += `<br>Dá para conservar qualquer alimento`
+        } else if (tempRandom >= 1 && tempRandom < 10) {
+            div_msg.innerHTML += `<br>Conserva a maioria dos alimentos`
+        } else {
+            div_msg.innerHTML += `<br>Estraga a maioria dos alimentos`
+        }
+    }
+
+</script>
+
+</html>

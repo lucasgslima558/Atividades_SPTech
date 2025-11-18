@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados</title>
+</head>
+<body>
+    
+    <h1>Jogo de Dados</h1>
+
+    <button onclick="sortearDado()">Jogar</button> <br> <br>
+
+    <div id="div_msg">Jogador 1: 0<br><br>Jogador 2: 0<br><br>Empate: 0</div>
+
+</body>
+
+<script>
+
+    let contadorJ1 = 0
+    let contadorJ2 = 0
+    let contadorEmpate = 0
+
+    function sortearDado() {     
+        let numRandomJ1 = (Math.random() * 5 + 1).toFixed(0)
+        let numRandomJ2 = (Math.random() * 5 + 1).toFixed(0)
+        
+        if (numRandomJ1 > numRandomJ2) {
+            contadorJ1++
+            div_msg.innerHTML = `Jogador 1: ${contadorJ1}<br><br>Jogador 2: ${contadorJ2}<br><br>Empate: ${contadorEmpate}`
+        } else if (numRandomJ1 < numRandomJ2) {
+            contadorJ2++
+            div_msg.innerHTML = `Jogador 1: ${contadorJ1}<br><br>Jogador 2: ${contadorJ2}<br><br>Empate: ${contadorEmpate}`
+        } else if (numRandomJ1 == numRandomJ2) {
+            contadorEmpate++
+            div_msg.innerHTML = `Jogador 1: ${contadorJ1}<br><br>Jogador 2: ${contadorJ2}<br><br>Empate: ${contadorEmpate}`
+        }
+
+        if (contadorJ1 > contadorJ2) {
+            div_msg.innerHTML += `<br><br>O jogador 1 está vencendo!`
+        } else if (contadorJ2 > contadorJ1) {
+            div_msg.innerHTML += `<br><br>O jogador 2 está vencendo!`
+        } else if (contadorJ1 == contadorJ2) {
+            div_msg.innerHTML += `<br><br>O jogo está empatado!`
+        }
+    }
+
+</script>
+
+</html>

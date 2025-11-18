@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Número da Sorte</title>
+</head>
+
+<body>
+
+    <h1>Sorteio do Número da Sorte</h1>
+
+    Insira o seu nome: <input type="text" id="ipt_nomeUsuario"> <br> <br>
+
+    Insira o seu número (inteiro) da sorte: <input type="number" id="ipt_numSorte"> <br> <br>
+
+    <button onclick="sortearNumero()">Sortear</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    let ar_numSorte = []
+
+    function sortearNumero() {
+        var numMin = 1
+        var numMax = 100
+        var numRandom = (Math.random() * (numMin + numMax) + numMin).toFixed(0)
+        var nomeUsuario = ipt_nomeUsuario.value
+        var numSorte = Number(ipt_numSorte.value)
+        let contadorSorteio = 0
+
+        div_msg.innerHTML = ''
+
+        if (numSorte < 1 || numSorte > 100) {
+            alert('Erro! Insira um número entre 1 e 100.')
+        } else {
+            ar_numSorte.push(numSorte)
+            console.log(ar_numSorte)
+
+            if (ar_numSorte.length == 1) {
+                div_msg.innerHTML = 'Você inseriu o primeiro número. Insira mais dois.'
+            } else if (ar_numSorte.length == 2) {
+                div_msg.innerHTML = 'Você inseriu o segundo número. Insira mais um.'
+            } else if (ar_numSorte.length == 3) {
+                div_msg.innerHTML = 'Você inseriu o terceiro número. Verifique o sorteio abaixo!'
+
+                while (contadorSorteio < 5) {
+                    contadorSorteio++
+                    console.log(numRandom)
+
+                    if (contadorSorteio == 4) {
+                        ar_numSorte = []
+                        break;
+                    }
+
+                    if (ar_numSorte[contadorSorteio] == numRandom) {
+                        div_msg.innerHTML += `<br>Parabéns, ${nomeUsuario}, o seu número da sorte ${numSorte} foi sorteado após ${contadorSorteio} sorteios!`
+                        ar_numSorte = []
+                        break;
+                    } else {
+                        div_msg.innerHTML += `<br>Não foi dessa vez...`
+                    }
+                }
+            }
+        }
+    }
+
+</script>
+
+</html>

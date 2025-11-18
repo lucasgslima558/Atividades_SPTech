@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Par ou Impar</title>
+</head>
+<body>
+    
+    <h1>Par ou Impar</h1>
+
+    <button onclick="sortearNumero()">Sortear número</button> <br> <br>
+
+    <div id="div_msg">Números pares: 0<br><br>Números ímpares: 0</div>
+
+</body>
+
+<script>
+
+    let contadorPar = 0
+    let contadorImpar = 0
+
+    function sortearNumero() {
+        var numMin = -30
+        var numMax = -9
+        var numRandom = (Math.random() * (numMin + numMax) + numMin).toFixed(0)
+        console.log(numRandom)
+
+        if (numRandom % 2 == 0) {
+            contadorPar++
+        } else {
+            contadorImpar++
+        }
+
+        div_msg.innerHTML = `Números pares: ${contadorPar}<br><br>Números ímpares: ${contadorImpar}`
+    }
+
+</script>
+
+</html>

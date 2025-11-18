@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortear Dado</title>
+</head>
+
+    <style>
+
+        #div_msg{
+            background-color: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            width: 100px;
+        }
+
+    </style>
+
+<body>
+    
+    <h1>Sortear Dado</h1>
+
+    <button onclick="sortearDado()">Sortear</button> 
+    <br><br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function sortearDado() {
+        var numAleatorio = (Math.random() * 19 + 1)
+
+        div_msg.innerHTML = `${numAleatorio.toFixed(0)}`
+    }
+
+</script>
+
+</html>

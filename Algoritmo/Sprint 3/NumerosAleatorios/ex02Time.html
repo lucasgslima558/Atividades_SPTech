@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortear Time</title>
+</head>
+<body>
+    
+    <h1>Sortear Time</h1>
+
+    <button onclick="sortearTime()">Sortear</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    function sortearTime() {
+        var numAleatorio = Math.random() * 4
+
+        if (numAleatorio >= 0 && numAleatorio < 1) {
+            div_msg.innerHTML += `<br>Número: ${numAleatorio.toFixed(2)}.<br><img src="img/bandeiraIbis.png" alt="" style="height: 150px;">`
+        } else if (numAleatorio >= 1 && numAleatorio < 2) {
+            div_msg.innerHTML += `<br>Número: ${numAleatorio.toFixed(2)}.<br><img src="img/bandeiraVasco.svg" alt="" style="height: 150px;">`
+        } else if (numAleatorio >= 2 && numAleatorio < 3) {
+            div_msg.innerHTML += `<br>Número: ${numAleatorio.toFixed(2)}.<br><img src="img/bandeiraJuventus.png" alt="" style="height: 150px;">`
+        } else {
+            div_msg.innerHTML += `<br>Número: ${numAleatorio.toFixed(2)}.<br><img src="img/bandeiraSP.png" alt="" style="height: 150px;">`
+        }
+    }
+
+</script>
+
+</html>
