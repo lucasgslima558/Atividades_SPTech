@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professora Alice</title>
+</head>
+
+<body>
+
+    <h1>Cadastro de notas da Prof. Alice</h1>
+
+    Insira o nome completo do aluno (ao menos 9 caracteres, sem duplicidade) <input type="text" id="ipt_nomeAluno"> <br>
+    <br>
+
+    Insira a primeira nota do aluno: <input type="number" id="ipt_nota1"> <br>
+    Insira a segunda nota do aluno: <input type="number" id="ipt_nota2"> <br>
+    Insira a terceira nota do aluno: <input type="number" id="ipt_nota3"> <br> <br>
+
+    <button onclick="cadastrarAluno()">Cadastrar</button> <br>
+    <button onclick="listarAlunos()">Listar</button> <br>
+    <button onclick="exibirAluno()">Aluno</button> <br>
+    <button>Média</button> <br>
+    <button>Notas maior que...</button> <br> <br>
+
+    <div class="div_erro"></div> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    let ar_nomeAluno = []
+    let ar_nota1 = []
+    let ar_nota2 = []
+    let ar_nota3 = []
+
+    let contadorAluno = 0
+    let nomeAluno = ''
+    let nota1 = 0
+    let nota2 = 0
+    let nota3 = 0
+
+    let erro = ''
+
+    function validarCampos() {
+        nomeAluno = ipt_nomeAluno.value
+        nota1 = Number(ipt_nota1.value)
+        nota2 = Number(ipt_nota2.value)
+        nota3 = Number(ipt_nota3.value)
+
+        div_erro = ''
+        erro = ''
+
+        if (nomeAluno == '') {
+            erro += `<br>Erro: Nome do aluno não preenchido.`
+        } else if (nomeAluno.length < 9) {
+            erro += `<br>Erro: Nome do aluno com menos de 9 caracteres.`
+        } else {
+            for (let index = 0; index < ar_nomeAluno.length; index++) {
+                if (nomeAluno == ar_nomeAluno[index]) {
+                    erro += `<br>Erro: Nome do aluno com duplicidade.`
+                    break;
+                }
+            }
+        }
+
+        if (nota1 < 0 || nota1 > 10) {
+            erro += `<br>Erro: A nota 1 não está entre 0 e 10.`
+        }
+        if (nota2 < 0 || nota2 > 10) {
+            erro += `<br>Erro: A nota 2 não está entre 0 e 10.`
+        }
+        if (nota3 < 0 || nota3 > 10) {
+            erro += `<br>Erro: A nota 3 não está entre 0 e 10.`
+        }
+
+        if (erro != '') {
+            div_erro.innerHTML = `${erro}`
+        }
+    }
+
+    function cadastrarAluno() {
+        validarCampos()
+
+        if (erro == '') {
+            ar_nomeAluno.push(nomeAluno)
+            ar_nota1.push(nota1)
+            ar_nota2.push(nota2)
+            ar_nota3.push(nota3)
+
+            div_msg.innerHTML = `Aluno cadastrado com sucesso.`
+        }
+
+    }
+
+    function listarAlunos() {
+        let tipoLista = prompt('Você quer a lista de alunos exibida de forma crescente ou decrescente? (responda 1 para crescente e 2 para decrescente)')
+
+        if (tipoLista == 1) {
+            for (let index = 0; index < array.length; index++) {
+                div_msg.innerHTML += `<br>Aluno: ${ar_nomeAluno[index]}- N1: ${ar_nota1[index]} - N2: ${ar_nota2[index]} - N3: ${ar_nota3[index]} - Média: ${(ar_nota1[index] + ar_nota2[index] + ar_nota3[index]) / 3} - Lista crescente`
+            }
+        } else if (tipoLista == 2) {
+            for (let index = ar_nomeAluno.length - 1; index >= 0; index--) {
+                div_msg.innerHTML += `<br>Aluno: ${ar_nomeAluno[index]}- N1: ${ar_nota1[index]} - N2: ${ar_nota2[index]} - N3: ${ar_nota3[index]} - Média: ${(ar_nota1[index] + ar_nota2[index] + ar_nota3[index]) / 3} - Lista decrescente`
+            }
+        } else {
+            tipoLista = prompt('Valor inserido incorreto. Tente novamente. (1 para crescente, 2 para decrescente)')
+        }
+    }
+
+    function exibirAluno() {
+        
+    }
+
+</script>
+
+</html>
