@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        input,
+        select {
+            margin: 0;
+            width: 200px;
+            padding: 0.125rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            color: #ffffff;
+            border-radius: 4px;
+            padding: 0.25rem 0.65rem;
+            background-color: #006edc;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <h1>Registro de Atrações</h1>
+
+        Nome da Atração: <br />
+        <input type="text" id="input_nome_atracao" />
+        <br /><br />
+
+        Idade Mínima para Entrada: <br />
+        <input type="number" id="input_idade_minima_atracao" />
+        <br /><br />
+
+        <button onclick="cadastrar_atracao()">Cadastrar Atração</button>
+        <button onclick="exibir_atracoes()">Exibir Atrações</button>
+
+        <h3>Mensagens de Atrações:</h3>
+        <div id="div_mensagem_atracao"></div>
+    </section>
+
+    <br />
+    <hr />
+
+    <section>
+        <h1>Checagem de Visitas</h1>
+        Nome do Visitante: <br />
+        <input type="text" id="input_nome_visitante" />
+        <br /><br />
+
+        Idade do Visitante: <br />
+        <input type="number" id="input_idade_visitante" />
+        <br /><br />
+
+        Atração a Visitar: <br />
+        <input type="text" id="input_atracao_a_visitar" />
+        <br /><br />
+
+        <button onclick="verificar_visita()">Verificar Visita por Nome</button>
+        <button onclick="verificar_atracoes()">Verificar Todas as Atrações para Visitante</button>
+        <br />
+
+        <h3>Mensagens de Visitas:</h3>
+        <div id="div_mensagem_visita"></div>
+    </section>
+</body>
+
+</html>
+
+<script>
+    /* 
+      Não faça nenhuma alteração no HTML acima. 
+  
+      Comandos, métodos e conceitos permitidos:
+      .value
+      .innerHTML
+      Number()
+      VAR
+      [] (vetor e índice)
+      ++ ou +=
+      .length
+      .includes()
+      .push()
+      .indexOf()
+      && (AND)
+      || (OR)
+      IF/ELSE/ELSE IF
+      WHILE/FOR
+  
+      Faça seu código aqui na tag script.
+    */
+
+    let ar_nomeAtracao = []
+    let ar_idadeMinima = []
+
+    function cadastrar_atracao() {
+        var nomeAtracao = input_nome_atracao.value
+        var idadeMinima = Number(input_idade_minima_atracao.value)
+
+        div_mensagem_atracao.innerHTML = ''
+
+        if (nomeAtracao == '' || idadeMinima == 0) {
+            div_mensagem_atracao.innerHTML = `Preencha todos os campos para o cadastro da atração!`
+        } else if (ar_nomeAtracao.includes(nomeAtracao) == true) {
+            div_mensagem_atracao.innerHTML = `Registro Inválido! A atração ${nomeAtracao} já existe nesse parque!`
+        } else {
+            ar_nomeAtracao.push(nomeAtracao)
+            ar_idadeMinima.push(idadeMinima)
+
+            div_mensagem_atracao.innerHTML = `A atração ${nomeAtracao} foi cadastrada com sucesso!`
+        }
+    }
+
+    function exibir_atracoes() {
+        div_mensagem_atracao.innerHTML = ''
+
+        if (ar_nomeAtracao.length == 0) {
+            div_mensagem_atracao.innerHTML = `O parque ainda não possui nenhuma atração registrada!`
+        } else {
+            div_mensagem_atracao.innerHTML = `Quantidade de Atrações: ${ar_nomeAtracao.length}<br><br>`
+
+            for (let index = 0; index < ar_nomeAtracao.length; index++) {
+                div_mensagem_atracao.innerHTML += `Número: ${index + 1} | Atração: ${ar_nomeAtracao[index]} | Idade mínima: ${ar_idadeMinima[index]}<br>`
+            }
+        }
+    }
+
+    function verificar_visita() {
+        var nomeVisitante = input_nome_visitante.value
+        var idadeVisitante = Number(input_idade_visitante.value)
+        var atracaoDesejada = input_atracao_a_visitar.value
+
+        div_mensagem_visita.innerHTML = ''
+
+        if (nomeVisitante == '' || idadeVisitante == 0 || atracaoDesejada == '') {
+            div_mensagem_visita.innerHTML = `Preencha todas as informações para verificação da visita!`
+        } else if (ar_nomeAtracao.includes(atracaoDesejada) == false) {
+            div_mensagem_visita.innerHTML = `A atração ${atracaoDesejada} não existe no parque!`
+        } else {
+            let atracaoExiste = ar_nomeAtracao.indexOf(atracaoDesejada)
+
+            for (let index = 0; index < ar_idadeMinima.length; index++) {
+                if (atracaoExiste >= 0 && idadeVisitante >= ar_idadeMinima[atracaoExiste]) {
+                    div_mensagem_visita.innerHTML = `Oba! O visitante pode ir na atração ${atracaoDesejada}!`
+                    break;
+                } else {
+                    div_mensagem_visita.innerHTML = `Que pena! Infelizmente, você não tem a idade necessária para ir na atração ${atracaoDesejada}!`
+                    break;
+                }
+
+
+            }
+        }
+    }
+
+    function verificar_atracoes() {
+        var nomeVisitante = input_nome_visitante.value
+        var idadeVisitante = Number(input_idade_visitante.value)
+        var atracaoDesejada = input_atracao_a_visitar.value
+
+        div_mensagem_visita.innerHTML = ''
+
+        if (nomeVisitante == '' || idadeVisitante == 0) {
+            div_mensagem_visita.innerHTML = `Preencha todas as informações do visitante!`
+        } else if (ar_nomeAtracao.length == 0) {
+            div_mensagem_visita.innerHTML = `O parque ainda não possui nenhuma atração registrada!`
+        } else {
+            div_mensagem_visita.innerHTML = `Visitante: ${nomeVisitante} (${idadeVisitante} anos)<br><br>`
+
+            let contadorPermitido = 0
+            let contadorNegado = 0
+
+            for (let index = 0; index < ar_nomeAtracao.length; index++) {
+
+
+                if (idadeVisitante >= ar_idadeMinima[index]) {
+                    contadorPermitido++
+                    div_mensagem_visita.innerHTML += `Número: ${index + 1} | Atração: ${ar_nomeAtracao[index]} | Idade Mínima: ${ar_idadeMinima[index]} | Entrada: <b>PERMITIDA</b><br>`
+                } else {
+                    contadorNegado++
+                    div_mensagem_visita.innerHTML += `Número: ${index + 1} | Atração: ${ar_nomeAtracao[index]} | Idade Mínima: ${ar_idadeMinima[index]} | Entrada: <b>NEGADA</b><br>`
+                }
+
+            }
+
+            div_mensagem_visita.innerHTML += `<br>Do total de ${ar_nomeAtracao.length} atrações do parque, ${nomeVisitante} tem entrada permitida em ${contadorPermitido} atrações e negada em ${contadorNegado} atrações.`
+
+        }
+    }
+
+</script>

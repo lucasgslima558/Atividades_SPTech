@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interestelar</title>
+</head>
+
+<style>
+
+    img {
+        height: 240px;
+        width: 240px;
+    }
+
+</style>
+
+<body>
+
+    <!-- Estou entregando atrasado porque ontem foi um dia extremamente corrido pra mim. -->
+
+    <h1>Interestelar - Vetor, Repetição, Decisão e Cálculos</h1>
+
+    Insira o nome do astronauta: <input type="text" id="ipt_nomeAstronauta"> <br> <br>
+
+    Insira o nome do planeta: <input type="text" id="ipt_nomePlaneta"> <br> <br>
+
+    Insira o tempo relativo da viagem (número para multiplicação): <input type="number" id="ipt_tempoRelativo"> <br> <br>
+
+    Insira a quantidade de dias que o astronauta passou no planeta: <input type="number" id="ipt_qtdDias"> <br> <br>
+
+    Insira a quantidade de horas que o astronauta passou no planeta: <input type="number" id="ipt_qtdHoras"> <br> <br>
+
+    Insira a quantidade de minutos que o astronauta passou no planeta: <input type="number" id="ipt_qtdMinutos"> <br> <br>
+
+    <button onclick="registrarViagem()">Registrar viagem</button> <br>
+    <button onclick="relatorioViagens()">Relatório de viagens</button> <br>
+    <button onclick="consultarAstronauta()">Consultar Astronauta</button> <br> <br>
+
+    <div id="div_msg"></div>
+
+</body>
+
+<script>
+
+    let ar_nomeAstronauta = []
+    let ar_nomePlaneta = []
+    let ar_tempoRelativo = []
+    let ar_qtdAnos = []
+    let ar_qtdDias = []
+    let ar_qtdHoras = []
+    let ar_qtdMinutos = []
+
+    let nomeAstronauta = ''
+    let nomePlaneta = ''
+    let tempoRelativo = 0
+    let qtdAnos = 0
+    let qtdDias = 0
+    let qtdHoras = 0
+    let qtdMinutos = 0
+
+    let erro = false
+
+    function validarCampos() {
+        nomeAstronauta = ipt_nomeAstronauta.value
+        nomePlaneta = ipt_nomePlaneta.value
+        tempoRelativo = Number(ipt_tempoRelativo.value)
+        qtdAnos = 0
+        qtdDias = Number(ipt_qtdDias.value)
+        qtdHoras = Number(ipt_qtdHoras.value)
+        qtdMinutos = Number(ipt_qtdMinutos.value)
+
+        erro = false
+
+        if (nomeAstronauta == '') {
+            erro = true
+        } else if (nomePlaneta == '') {
+            erro = true
+        } else if (tempoRelativo <= 0) {
+            erro = true
+        } else if (qtdDias < 0 || qtdHoras < 0 || qtdMinutos < 0) {
+            erro = true
+        } else if (qtdDias == 0 && qtdHoras == 0 && qtdMinutos == 0) {
+            erro = true
+        }
+
+        /* Validação dupla para que:
+        qtdDias, qtdHoras e qtdMinutos não podem ser menores que zero, senão dará erro.
+        Porém, se as três variáveis forem 0, também dará erro. É essencial que pelo menos UMA seja acima de 0.
+        */
+
+        if (erro == true) {
+            alert('Preencha os campos corretamente e informe um tempo de viagem válido!')
+        }
+    }
+
+    function registrarViagem() {
+        validarCampos()
+
+        if (erro == false) {
+
+            if (qtdDias >= 1) {
+                qtdMinutos += (1440 * qtdDias)
+                qtdDias = 0
+            } 
+            if (qtdHoras >= 1) {
+                qtdMinutos += (60 * qtdHoras)
+                qtdHoras = 0
+            }
+
+            console.log(`Minutos totais: ${qtdMinutos}`)
+
+            qtdMinutos *= tempoRelativo
+
+            console.log(`Minutos totais com tempo relativo: ${qtdMinutos}`)
+
+            while (qtdMinutos >= 60) {
+                qtdHoras++
+                qtdMinutos -= 60
+            }
+            while (qtdHoras >= 24) {
+                qtdDias++
+                qtdHoras -= 24
+            }
+            while (qtdDias >= 365) {
+                qtdAnos++
+                qtdDias -= 365
+            }
+
+            console.log(`Foram cadastrados: ${qtdAnos} anos, ${qtdDias} dias, ${qtdHoras} horas e ${qtdMinutos} minutos.`)
+
+            ar_nomeAstronauta.push(nomeAstronauta)
+            ar_nomePlaneta.push(nomePlaneta)
+            ar_tempoRelativo.push(tempoRelativo)
+            ar_qtdAnos.push(qtdAnos)
+            ar_qtdDias.push(qtdDias)
+            ar_qtdHoras.push(qtdHoras)
+            ar_qtdMinutos.push(qtdMinutos)
+
+            div_msg.innerHTML = `Astronauta registrado com sucesso.`
+        }
+
+    }
+
+    function relatorioViagens() {
+        validarCampos()
+
+        div_msg.innerHTML = ''
+
+        if (erro == false) {
+            for (let index = 0; index < ar_qtdAnos.length; index++) {
+                if (ar_qtdAnos[index] <= 13) {
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartCrianca.png" alt="">`
+                } else if (ar_qtdAnos[index] > 13 && ar_qtdAnos[index] <= 30) {
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartJovem.png" alt="">`
+                } else if (ar_qtdAnos[index] > 30 && ar_qtdAnos[index] <= 65) {
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartAdulto.png" alt="">`
+                } else if (ar_qtdAnos[index] > 65 && ar_qtdAnos[index] <= 100) {
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartVelho.png" alt="">`
+                } else {
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartEsqueleto.png" alt="">`
+                }
+            }
+        }
+
+    }
+
+    function consultarAstronauta() {
+        
+    }
+
+</script>
+
+</html>

@@ -148,15 +148,15 @@
         if (erro == false) {
             for (let index = 0; index < ar_qtdAnos.length; index++) {
                 if (ar_qtdAnos[index] <= 13) {
-                    div_msg.innerHTML += `<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartCrianca.png" alt="">`
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartCrianca.png" alt="">`
                 } else if (ar_qtdAnos[index] > 13 && ar_qtdAnos[index] <= 30) {
-                    div_msg.innerHTML += `<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartJovem.png" alt="">`
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartJovem.png" alt="">`
                 } else if (ar_qtdAnos[index] > 30 && ar_qtdAnos[index] <= 65) {
-                    div_msg.innerHTML += `<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartAdulto.png" alt="">`
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartAdulto.png" alt="">`
                 } else if (ar_qtdAnos[index] > 65 && ar_qtdAnos[index] <= 100) {
-                    div_msg.innerHTML += `<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartVelho.png" alt="">`
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartVelho.png" alt="">`
                 } else {
-                    div_msg.innerHTML += `<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartEsqueleto.png" alt="">`
+                    div_msg.innerHTML += `<br>Viagem ${index + 1}:<br>Astronauta ${ar_nomeAstronauta[index]} ficou fora por pelo menos ${ar_qtdAnos[index]} anos no tempo da Terra. <br><img src="img/bartEsqueleto.png" alt="">`
                 }
             }
         }
